@@ -19,7 +19,7 @@
   <!-- MathJax 3 (sortie SVG) : rendu LaTeX -->
   <script>
     window.MathJax = {
-      tex: { macros: { ket: ['|#1\\rangle', 1] } },
+      tex: { macros: { ket: ['|#1\\rangle', 1], bra: ['\\langle #1|', 1] } },
       svg: { fontCache: 'none' },
       startup: { typeset: false },
     };
@@ -42,6 +42,50 @@
     code.font-mono { overflow-wrap: anywhere; white-space: normal; }
     /* Éléments interactifs du SVG accessibles au clavier */
     svg g[role="button"]:focus { outline: none; }
+    /* Circuits miniatures (QCM, comparaison, cours) */
+    .qcm-opt .qcm-label > div { width: 100%; padding: .25rem !important; box-shadow: none !important; }
+    .qcm-opt svg, .course-mini svg, #compare-panel svg { max-width: 100%; height: auto; }
+    /* Onglet « Rappel de cours » */
+    .course-sec { background: #fff; border: 1px solid #e2e8f0; border-radius: 1rem; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+    .course-sec > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: .75rem; padding: 1rem 1.25rem; font-weight: 700; font-size: .875rem; color: #1e293b; }
+    .course-sec > summary::-webkit-details-marker { display: none; }
+    .course-sec > summary::before { content: '▸'; color: #6366f1; transition: transform .15s; display: inline-block; }
+    .course-sec[open] > summary::before { transform: rotate(90deg); }
+    .course-sec > summary > span:first-child { flex: 1; }
+    .course-sec > summary:focus-visible { outline: 2px solid #6366F1; outline-offset: 2px; border-radius: 1rem; }
+    .course-ref { font-size: .7rem; font-weight: 600; color: #94a3b8; }
+    .course-body { padding: 0 1.25rem 1.25rem; font-size: .8rem; line-height: 1.6; color: #334155; display: flex; flex-direction: column; gap: .6rem; min-width: 0; }
+    .course-h { font-weight: 700; color: #1e293b; margin-top: .4rem; }
+    .course-list { list-style: disc; padding-left: 1.25rem; display: flex; flex-direction: column; gap: .3rem; }
+    ol.course-list { list-style: decimal; }
+    .course-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: .6rem; }
+    .course-sym { border: 1px solid #e2e8f0; background: #f8fafc; border-radius: .75rem; padding: .6rem; font-size: .75rem; display: flex; flex-direction: column; gap: .3rem; min-width: 0; }
+    .course-mini > div { padding: .25rem !important; border-radius: .5rem !important; box-shadow: none !important; }
+    .course-ex { border: 1px solid #c7d2fe; background: rgba(238,242,255,.45); border-radius: .75rem; padding: .75rem; display: flex; flex-direction: column; gap: .4rem; min-width: 0; overflow: hidden; }
+    .course-resume { font-size: .7rem; font-style: italic; color: #64748b; }
+    .course-btn { display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .6rem; border-radius: .5rem; border: 1px solid #c7d2fe; background: #fff; color: #4338ca; font-size: .72rem; font-weight: 600; cursor: pointer; }
+    .course-btn:hover { background: #eef2ff; }
+    .course-btn svg { height: .75rem; width: .75rem; }
+    .course-toc-btn { padding: .35rem .7rem; border-radius: 999px; border: 1px solid #e2e8f0; background: #f8fafc; font-size: .72rem; font-weight: 600; color: #334155; cursor: pointer; }
+    .course-toc-btn:hover { background: #eef2ff; border-color: #c7d2fe; }
+    /* Guide interactif (repris de « Mon Cash Étudiant ») */
+    .tour-block { position: fixed; inset: 0; z-index: 200; }
+    .tour-spot { position: fixed; z-index: 201; border-radius: 14px; box-shadow: 0 0 0 9999px rgba(15,23,42,.72); outline: 2px solid #34d399; transition: all .35s ease; pointer-events: none; }
+    .tour-tip { position: fixed; z-index: 202; background: #fff; border-radius: 16px; padding: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.3); width: min(360px, calc(100vw - 24px)); transition: top .35s ease, left .35s ease; }
+    .tour-count { font-size: .72rem; color: #64748b; font-weight: 700; }
+    .tour-tip h4 { margin: 2px 0 6px; font-size: 1rem; font-weight: 700; color: #0f172a; }
+    .tour-tip p { margin: 0 0 12px; font-size: .86rem; color: #334155; line-height: 1.45; }
+    .tour-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .tour-dots { display: flex; gap: 3px; flex-wrap: wrap; }
+    .tour-dots i { width: 5px; height: 5px; border-radius: 99px; background: #cbd5e1; transition: width .3s; }
+    .tour-dots i.on { background: #4f46e5; width: 12px; }
+    .tour-nav { display: flex; gap: 6px; }
+    .tour-btn { border: none; border-radius: 10px; padding: 8px 12px; font-weight: 700; cursor: pointer; font-size: .82rem; }
+    .tour-prev { background: #e2e8f0; color: #0f172a; }
+    .tour-next { background: #4f46e5; color: #fff; }
+    .tour-skip { background: none; border: none; color: #4f46e5; font-weight: 600; cursor: pointer; font-size: .82rem; padding: 0; }
+    .tour-btn:focus-visible, .tour-skip:focus-visible { outline: 2px solid #34d399; outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) { .tour-spot, .tour-tip { transition: none; } }
     svg g[role="button"]:focus-visible { outline: 2px solid #6366F1; outline-offset: 3px; border-radius: 6px; }
   </style>
 </head>
@@ -55,6 +99,25 @@
     class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-sm"
     aria-live="polite"
   ></div>
+
+  <!-- Guide interactif -->
+  <div id="tour" class="hidden">
+    <div class="tour-block"></div>
+    <div class="tour-spot" id="tour-spot"></div>
+    <div class="tour-tip" id="tour-tip" role="dialog" aria-modal="true" aria-labelledby="tour-title" aria-describedby="tour-text" aria-live="polite">
+      <div id="tour-count" class="tour-count"></div>
+      <h4 id="tour-title"></h4>
+      <p id="tour-text"></p>
+      <div class="tour-foot">
+        <button type="button" class="tour-skip" id="tour-skip">Passer</button>
+        <div class="tour-dots" id="tour-dots" aria-hidden="true"></div>
+        <div class="tour-nav">
+          <button type="button" class="tour-btn tour-prev" id="tour-prev" aria-label="Étape précédente">‹</button>
+          <button type="button" class="tour-btn tour-next" id="tour-next">Suivant</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script>
     'use strict';
@@ -123,17 +186,19 @@
       refresh: `<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>`,
       award: `<svg class="h-4 w-4 text-indigo-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>`,
       plus: `<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>`,
+      bookOpen: `<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`,
       book: `<svg class="h-4 w-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`,
     };
 
     /* =========================================================================
      * 2. MOTEUR D'ARITHMÉTIQUE COMPLEXE & SIMULATION QUANTIQUE
-     * Convention : q0 est le fil du haut (bit le plus significatif dans |q0 q1…⟩)
+     * Convention (fiche) : le fil du haut est le qubit 1 (q₁), bit le plus significatif dans |q₁ q₂…⟩.
+     * En interne les fils sont indexés à partir de 0 ; seul l'affichage est numéroté à partir de 1.
      * ========================================================================= */
 
     const EPS = 1e-6;
     const SQRT1_2 = Math.SQRT1_2;
-    const SUBSCRIPTS = ['₀', '₁', '₂'];
+    const SUBSCRIPTS = ['₁', '₂', '₃']; // indice d'affichage du fil interne 0, 1, 2
 
     const c = (re, im = 0) => ({ re, im });
     const cAdd = (a, b) => ({ re: a.re + b.re, im: a.im + b.im });
@@ -175,7 +240,67 @@
         [c(1), c(0)],
         [c(0), cExp(Math.PI / 4)],
       ],
+      // S† et T† : utilisées comme cibles des portes contrôlées CS† et CT†
+      Sdg: [
+        [c(1), c(0)],
+        [c(0), c(0, -1)],
+      ],
+      Tdg: [
+        [c(1), c(0)],
+        [c(0), cExp(-Math.PI / 4)],
+      ],
+      // V = (1+j)/2 · I + (1−j)/2 · X vérifie V² = X (fiche, section 19)
+      V: [
+        [c(0.5, 0.5), c(0.5, -0.5)],
+        [c(0.5, -0.5), c(0.5, 0.5)],
+      ],
+      Vdg: [
+        [c(0.5, -0.5), c(0.5, 0.5)],
+        [c(0.5, 0.5), c(0.5, -0.5)],
+      ],
     };
+
+    /** Portes à un qubit proposées dans la palette (P = R(δ) = Phase(δ) de la fiche). */
+    const ONE_Q = ['H', 'X', 'Y', 'Z', 'S', 'T', 'P', 'V', 'Vdg'];
+    /** Cibles possibles d'une porte contrôlée générique C-U. */
+    const CU_TARGETS = ['X', 'Y', 'H', 'S', 'T', 'Sdg', 'Tdg', 'V', 'Vdg'];
+    const U_TEX = { X: 'X', Y: 'Y', Z: 'Z', H: 'H', S: 'S', T: 'T', Sdg: 'S^{\\dagger}', Tdg: 'T^{\\dagger}', V: 'V', Vdg: 'V^{\\dagger}' };
+    const U_TXT = { X: 'X', Y: 'Y', Z: 'Z', H: 'H', S: 'S', T: 'T', Sdg: 'S†', Tdg: 'T†', V: 'V', Vdg: 'V†' };
+    /** Fonctions f : B → B proposées pour l'oracle U_f. */
+    const ORACLE_F = {
+      '0': { txt: 'f(x) = 0 (constante)', tex: '0', of: () => 0 },
+      '1': { txt: 'f(x) = 1 (constante)', tex: '1', of: () => 1 },
+      id: { txt: 'f(x) = x (identité, équilibrée)', tex: 'x', of: (x) => x },
+      not: { txt: 'f(x) = x̄ (NOT, équilibrée)', tex: '\\bar{x}', of: (x) => 1 - x },
+    };
+    /** Boutons de portes contrôlées de la palette → paramètres de la porte CU. */
+    const CU_PALETTE = {
+      CH: { u: 'H', label: 'CH' },
+      CY: { u: 'Y', label: 'CY' },
+      CS: { u: 'S', label: 'CS' },
+      CT: { u: 'T', label: 'CT' },
+      CSdg: { u: 'Sdg', label: 'CS†' },
+      CTdg: { u: 'Tdg', label: 'CT†' },
+      CV: { u: 'V', label: 'CV' },
+      CVdg: { u: 'Vdg', label: 'CV†' },
+      CNOT0: { u: 'X', label: 'CNOT ◦', ctrl0: true },
+    };
+    /** Type de palette correspondant à une porte CU existante (pour l'édition en place). */
+    const cuPaletteType = (g) => (g.u === 'X' ? 'CNOT0' : Object.keys(CU_PALETTE).find((k) => CU_PALETTE[k].u === g.u && k !== 'CNOT0'));
+
+    /** Liste des fils (indices internes) touchés par une porte. */
+    function gateWires(g) {
+      switch (g.type) {
+        case 'CNOT': case 'CU': return [g.control, g.target];
+        case 'CZ': case 'CPHASE': case 'SWAP': return [g.q1, g.q2];
+        case 'TOFFOLI': return [g.c1, g.c2, g.target];
+        case 'FREDKIN': return [g.control, g.t1, g.t2];
+        case 'UF': return [g.x, g.y];
+        default: return [g.target];
+      }
+    }
+    /** Matrice 2×2 d'une porte à un qubit. */
+    const oneQMatrix = (g) => (g.type === 'P' ? [[c(1), c(0)], [c(0), cExp(g.angle ?? Math.PI)]] : SINGLE_GATES[g.type]);
 
     // Angles prédéfinis pour P(δ) et C-Phase(δ)
     const PRESET_ANGLES = [
@@ -261,14 +386,17 @@
       const bitOf = (idx, q) => (idx >> (nQubits - 1 - q)) & 1;
       const maskOf = (q) => 1 << (nQubits - 1 - q);
 
-      if (['H', 'X', 'Y', 'Z', 'S', 'T', 'P'].includes(gate.type)) {
-        const mat =
-          gate.type === 'P'
-            ? [
-                [c(1), c(0)],
-                [c(0), cExp(gate.angle ?? Math.PI)],
-              ]
-            : SINGLE_GATES[gate.type];
+      if (gate.type === 'CU' || gate.type === 'UF') {
+        // Porte contrôlée générique et oracle : somme des images de chaque ket de base (linéarité)
+        for (let i = 0; i < dim; i++) {
+          if (cIsZero(state[i]) && state[i].re === 0 && state[i].im === 0) continue;
+          for (const { y, f } of gateTerms(gate, i, nQubits)) next[y] = cAdd(next[y], cMul(f, state[i]));
+        }
+        return next;
+      }
+
+      if (ONE_Q.includes(gate.type)) {
+        const mat = oneQMatrix(gate);
         const m = maskOf(gate.target);
         for (let i = 0; i < dim; i++) {
           if ((i & m) === 0) {
@@ -381,35 +509,46 @@
     /** Repli hors ligne : convertit le LaTeX produit par l'application en texte Unicode lisible. */
     function latexToText(src) {
       let t = String(src);
-      t = t.replace(/\\begin\{pmatrix\}([\s\S]*?)\\end\{pmatrix\}/g, (_, m) =>
-        '[' + m.split('\\\\').map((r) => r.split('&').map((x) => x.trim()).join('  ')).join(' ; ') + ']');
+      // Matrices et tableaux : lignes séparées par « ; »
+      t = t.replace(/\\begin\{(?:pmatrix|array)\}(?:\{[^{}]*\})?([\s\S]*?)\\end\{(?:pmatrix|array)\}/g, (_, m) =>
+        '[' + m.replace(/\\hline/g, '').split('\\\\').map((r) => r.split('&').map((x) => x.trim()).join('  ')).filter((r) => r.trim()).join(' ; ') + ']');
       t = t.replace(/\\begin\{aligned\}|\\end\{aligned\}/g, '');
       t = t.replace(/\\\\/g, '\n').replace(/&/g, '');
+      t = t.replace(/\^\{\\dagger\}/g, '†').replace(/_\{\\circ\}/g, '◦').replace(/\\tfrac/g, '\\frac');
+      t = t.replace(/\\xrightarrow\{([^{}]*)\}/g, ' —$1→ ');
+      const sym = [
+        ['\\left(', '('], ['\\right)', ')'], ['\\left|', '|'], ['\\right|', '|'], ['\\left[', '['], ['\\right]', ']'],
+        ['\\Big(', '('], ['\\Big)', ')'], ['\\big(', '('], ['\\big)', ')'],
+        ['\\longleftrightarrow', '⟷'], ['\\leftrightarrow', '↔'], ['\\otimes', '⊗'], ['\\oplus', '⊕'], ['\\cdots', '…'],
+        ['\\ldots', '…'], ['\\dots', '…'], ['\\cdot', '·'], ['\\times', '×'], ['\\mapsto', '↦'], ['\\Rightarrow', '⇒'],
+        ['\\iff', '⇔'], ['\\neq', '≠'], ['\\leq', '≤'], ['\\geq', '≥'], ['\\equiv', '≡'], ['\\in', '∈'],
+        ['\\qquad', '    '], ['\\quad', '  '], ['\\sum', 'Σ'], ['\\to', '→'], ['\\dagger', '†'], ['\\circ', '◦'],
+        ['\\pi', 'π'], ['\\delta', 'δ'], ['\\psi', 'ψ'], ['\\alpha', 'α'], ['\\beta', 'β'], ['\\pm', '±'],
+        ['\\theta', 'θ'], ['\\varphi', 'φ'], ['\\phi', 'φ'], ['\\lambda', 'λ'], ['\\cos', 'cos'], ['\\sin', 'sin'],
+        ['\\rangle', '⟩'], ['\\langle', '⟨'], ['\\approx', '≈'], ['\\hline', ''],
+        ['\\,', ' '], ['\\;', ' '], ['\\!', ''], ['\\ ', ' '],
+      ];
+      for (const [a, b] of sym) t = t.split(a).join(b);
       const rules = [
         [/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, (_, a, b) => {
           const bare = (x) => /^(\w+|√\w+|\w*π)$/.test(x);
+          a = a.trim(); b = b.trim();
           return `${bare(a) ? a : '(' + a + ')'}/${bare(b) ? b : '(' + b + ')'}`;
         }],
-        [/\\(?:text|mathrm)\{([^{}]*)\}/g, '$1'],
+        [/\\(?:text|mathrm|mathbf|mathbb)\{([^{}]*)\}/g, '$1'],
         [/\\ket\{([^{}]*)\}/g, '|$1⟩'],
-        [/\\sqrt\{([^{}]*)\}/g, (_, a) => (a.length > 1 ? `√(${a})` : `√${a}`)],
-        [/\^\{([^{}]*)\}/g, (_, a) => (a.length > 1 ? `^(${a})` : `^${a}`)],
-        [/_\{([^{}]*)\}/g, '_$1'],
+        [/\\bra\{([^{}]*)\}/g, '⟨$1|'],
+        [/\\bar\{([^{}]*)\}/g, (_, a) => a.trim() + '̄'],
+        [/\\sqrt\{([^{}]*)\}/g, (_, a) => (a.trim().length > 1 ? `√(${a.trim()})` : `√${a.trim()}`)],
+        [/\^\{([^{}]*)\}/g, (_, a) => (a.trim().length > 1 ? `^(${a.trim()})` : `^${a.trim()}`)],
+        [/_\{([^{}]*)\}/g, (_, a) => `_${a.trim()}`],
       ];
       for (let guard = 0; guard < 20; guard++) {
         const before = t;
         for (const [re, f] of rules) t = t.replace(re, f);
         if (t === before) break;
       }
-      const sym = [
-        ['\\left(', '('], ['\\right)', ')'], ['\\left|', '|'], ['\\right|', '|'],
-        ['\\leftrightarrow', '↔'], ['\\otimes', '⊗'], ['\\oplus', '⊕'], ['\\cdots', '…'],
-        ['\\qquad', '    '], ['\\quad', '  '], ['\\sum', 'Σ'], ['\\to', '→'],
-        ['\\pi', 'π'], ['\\delta', 'δ'], ['\\psi', 'ψ'], ['\\alpha', 'α'],
-        ['\\rangle', '⟩'], ['\\langle', '⟨'], ['\\approx', '≈'],
-        ['\\,', ' '], ['\\;', ' '], ['\\ ', ' '],
-      ];
-      for (const [a, b] of sym) t = t.split(a).join(b);
+      t = t.split('\\{').join('{').split('\\}').join('}');
       return t.replace(/[ \t]+/g, ' ').replace(/ *\n */g, '\n').trim();
     }
 
@@ -571,8 +710,24 @@
     /** Images d'un ket de base |x⟩ par une porte : liste de {y, f} (source unique pour le détail). */
     function gateTerms(g, x, n) {
       const bit = (i, q) => (i >> (n - 1 - q)) & 1, mask = (q) => 1 << (n - 1 - q);
-      if (['H', 'X', 'Y', 'Z', 'S', 'T', 'P'].includes(g.type)) {
-        const M = g.type === 'P' ? [[c(1), c(0)], [c(0), cExp(g.angle ?? Math.PI)]] : SINGLE_GATES[g.type];
+      if (g.type === 'CU') {
+        // Contrôle actif sur |1⟩ (point noir) ou sur |0⟩ (rond vide) ; sinon la cible est inchangée
+        const active = g.ctrl0 ? bit(x, g.control) === 0 : bit(x, g.control) === 1;
+        if (!active) return [{ y: x, f: c(1) }];
+        const M = SINGLE_GATES[g.u], b = bit(x, g.target), out = [];
+        for (let b2 = 0; b2 < 2; b2++) {
+          const f = M[b2][b];
+          if (!cIsZero(f)) out.push({ y: (x & ~mask(g.target)) | (b2 << (n - 1 - g.target)), f });
+        }
+        return out;
+      }
+      if (g.type === 'UF') {
+        // Oracle : |x, y⟩ ↦ |x, y ⊕ f(x)⟩
+        const fx = ORACLE_F[g.f].of(bit(x, g.x));
+        return [{ y: fx ? x ^ mask(g.y) : x, f: c(1) }];
+      }
+      if (ONE_Q.includes(g.type)) {
+        const M = oneQMatrix(g);
         const b = bit(x, g.target), out = [];
         for (let b2 = 0; b2 < 2; b2++) {
           const f = M[b2][b];
@@ -591,14 +746,18 @@
     }
 
     function gateSym(g) {
-      const q = (i) => `q_${i}`;
+      const q = (i) => `${i + 1}`;
       switch (g.type) {
-        case 'P': return `P_{${q(g.target)}}(${latexAngle(g.angle ?? Math.PI)})`;
+        case 'P': return `R_{${q(g.target)}}(${latexAngle(g.angle ?? Math.PI)})`;
+        case 'V': return `V_{${q(g.target)}}`;
+        case 'Vdg': return `V^{\\dagger}_{${q(g.target)}}`;
         case 'CNOT': return `\\mathrm{CNOT}_{${q(g.control)}\\to ${q(g.target)}}`;
-        case 'CZ': return `\\mathrm{CZ}_{${q(g.q1)}${q(g.q2)}}`;
-        case 'CPHASE': return `\\mathrm{CP}_{${q(g.q1)}${q(g.q2)}}(${latexAngle(g.angle ?? Math.PI)})`;
-        case 'SWAP': return `\\mathrm{SWAP}_{${q(g.q1)}${q(g.q2)}}`;
-        case 'TOFFOLI': return `\\mathrm{CCX}_{${q(g.c1)}${q(g.c2)}\\to ${q(g.target)}}`;
+        case 'CU': return `\\mathrm{C}${g.ctrl0 ? '_{\\circ}' : ''}\\text{-}${U_TEX[g.u]}_{${q(g.control)}\\to ${q(g.target)}}`;
+        case 'UF': return `U_{f}^{(${q(g.x)},${q(g.y)})}`;
+        case 'CZ': return `\\mathrm{CZ}_{${q(g.q1)},${q(g.q2)}}`;
+        case 'CPHASE': return `\\mathrm{CP}_{${q(g.q1)},${q(g.q2)}}(${latexAngle(g.angle ?? Math.PI)})`;
+        case 'SWAP': return `\\mathrm{SWAP}_{${q(g.q1)},${q(g.q2)}}`;
+        case 'TOFFOLI': return `\\mathrm{CCX}_{${q(g.c1)},${q(g.c2)}\\to ${q(g.target)}}`;
         case 'FREDKIN': return `\\mathrm{CSWAP}_{${q(g.control)};\\,${q(g.t1)}\\leftrightarrow ${q(g.t2)}}`;
         default: return `${g.type}_{${q(g.target)}}`;
       }
@@ -615,7 +774,17 @@
         case 'Z': return `Z\\ket{0}=\\ket{0},\\; Z\\ket{1}=-\\ket{1},\\qquad Z=${M(1, 0, 0, '-1')}`;
         case 'S': return `S\\ket{0}=\\ket{0},\\; S\\ket{1}=e^{${u}\\pi/2}\\ket{1}=${u}\\ket{1},\\qquad S=${M(1, 0, 0, u)}`;
         case 'T': return `T\\ket{0}=\\ket{0},\\; T\\ket{1}=e^{${u}\\pi/4}\\ket{1},\\qquad T=${M(1, 0, 0, `e^{${u}\\pi/4}`)}`;
-        case 'P': return `P(\\delta)\\ket{0}=\\ket{0},\\; P(\\delta)\\ket{1}=e^{${u}\\delta}\\ket{1},\\quad \\delta=${d},\\qquad P(\\delta)=${M(1, 0, 0, `e^{${u}\\delta}`)}`;
+        case 'P': return `R(\\delta)\\ket{x}=e^{${u}x\\delta}\\ket{x}\\ (\\text{Phase}(\\delta)),\\quad \\delta=${d},\\qquad R(\\delta)=${M(1, 0, 0, `e^{${u}\\delta}`)}`;
+        case 'V': return `V=\\frac{1+${u}}{2}I+\\frac{1-${u}}{2}X=\\frac{1}{2}${M(`1+${u}`, `1-${u}`, `1-${u}`, `1+${u}`)},\\qquad V^{2}=X`;
+        case 'Vdg': return `V^{\\dagger}=\\frac{1}{2}${M(`1-${u}`, `1+${u}`, `1+${u}`, `1-${u}`)},\\qquad V^{\\dagger}V=I,\\quad (V^{\\dagger})^{2}=X`;
+        case 'CU': {
+          const Um = SINGLE_GATES[g.u];
+          const mat = M(...[Um[0][0], Um[0][1], Um[1][0], Um[1][1]].map((z) => latexNum(z, u)));
+          const exp = g.ctrl0 ? '1-c' : 'c';
+          const extra = g.u === 'H' ? ',\\quad(\\text{si le contrôle est actif, la cible passe en superposition})' : '';
+          return `\\mathrm{C}${g.ctrl0 ? '_{\\circ}' : ''}\\text{-}${U_TEX[g.u]}\\,\\ket{c}\\ket{t}=\\ket{c}\\otimes ${U_TEX[g.u]}^{\\,${exp}}\\ket{t}\\quad(${U_TEX[g.u]}^{0}=I),\\qquad ${U_TEX[g.u]}=${mat}${extra}`;
+        }
+        case 'UF': return `U_f\\ket{x,y}=\\ket{x,\\;y\\oplus f(x)},\\qquad f(x)=${ORACLE_F[g.f].tex}`;
         case 'CNOT': return `\\mathrm{CNOT}\\ket{c\\,t}=\\ket{c,\\;t\\oplus c}\\quad(\\text{le contrôle }c\\text{ n'est jamais modifié})`;
         case 'CZ': return `\\mathrm{CZ}\\ket{a\\,b}=(-1)^{ab}\\ket{a\\,b}\\quad(\\text{signe }-\\text{ seulement si }a=b=1)`;
         case 'CPHASE': return `\\mathrm{CP}(\\delta)\\ket{a\\,b}=e^{${u}\\delta ab}\\ket{a\\,b},\\quad \\delta=${d}`;
@@ -681,14 +850,14 @@
 
     /** Indice en deux niveaux : méthode & rappels, puis point de contrôle intermédiaire. */
     function renderHint(ex, level, k, u) {
-      const uniq = new Map(ex.gates.map((g) => [g.type + (g.angle !== undefined ? ':' + g.angle : ''), g]));
+      const uniq = new Map(ex.gates.map((g) => [[g.type, g.angle, g.u, g.ctrl0, g.f].join(':'), g]));
       const rules = [...uniq.values()].map((g) => tex(gateRule(g, u), true)).join('');
       const inp = ex.inputs.map((l) => `\\ket{${l}}`).join('\\otimes ');
       let html = `<div class="p-4 rounded-xl bg-amber-50/80 border border-amber-200 text-xs text-amber-900 space-y-2.5 leading-relaxed">
         <p><strong>Indice 1 — méthode.</strong> Le circuit se lit de gauche à droite : chaque colonne est une porte, donc une étape.
         On part de ${tex(`\\ket{\\psi_0}=${inp}=\\ket{${ex.inputs.join('')}}`)}, puis on applique les portes une à une.
         À chaque étape, développez la porte sur <em>chaque</em> ket de la superposition (linéarité), puis regroupez les kets identiques avant de passer à la porte suivante.</p>
-        <p>Convention : dans ${tex('\\ket{q_0q_1\\cdots}')}, le qubit ${tex('q_0')} est le fil du haut et le chiffre de gauche.</p>
+        <p>Convention : dans ${tex('\\ket{q_1q_2\\cdots}')}, le qubit ${tex('q_1')} est le fil du haut et le chiffre de gauche.</p>
         <p class="font-semibold">Règles des portes utilisées dans ce circuit :</p>${rules}`;
       if (level < 2) {
         html += `<button type="button" data-action="next-hint" class="px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 border border-amber-300 font-semibold">Indice suivant : point de contrôle</button>`;
@@ -788,6 +957,21 @@
                 const mt = maskOf(tgt);
                 if (perm.every((v, i) => v === ((i & mc) !== 0 ? i ^ mt : i))) {
                   name = `Porte CNOT (contrôle q${SUBSCRIPTS[ctrl]} → cible q${SUBSCRIPTS[tgt]})`;
+                  matched = true;
+                }
+              }
+            }
+          }
+
+          // CNOT à contrôle sur |0⟩ (rond vide)
+          if (nQubits >= 2 && !matched) {
+            for (let ctrl = 0; ctrl < nQubits && !matched; ctrl++) {
+              for (let tgt = 0; tgt < nQubits && !matched; tgt++) {
+                if (ctrl === tgt) continue;
+                const mc = maskOf(ctrl);
+                const mt = maskOf(tgt);
+                if (perm.every((v, i) => v === ((i & mc) === 0 ? i ^ mt : i))) {
+                  name = `Porte CNOT à contrôle sur |0⟩ (contrôle ◦ q${SUBSCRIPTS[ctrl]} → cible q${SUBSCRIPTS[tgt]})`;
                   matched = true;
                 }
               }
@@ -960,7 +1144,18 @@
         case 'T':
           return `Phase T sur ${q(gate.target)} : applique un facteur de phase π/4 sur |1⟩.`;
         case 'P':
-          return `Phase P(${formatAngle(gate.angle)}) sur ${q(gate.target)} : multiplie |1⟩ par e^(${imagUnit}·${formatAngle(gate.angle)}).`;
+          return `Phase R(${formatAngle(gate.angle)}) sur ${q(gate.target)} : multiplie |1⟩ par e^(${imagUnit}·${formatAngle(gate.angle)}).`;
+        case 'V':
+          return `V sur ${q(gate.target)} : racine carrée de NOT (V² = X).`;
+        case 'Vdg':
+          return `V† sur ${q(gate.target)} : inverse de V (V†V = I, (V†)² = X).`;
+        case 'CU': {
+          const U = U_TXT[gate.u], when = gate.ctrl0 ? '|0⟩ (rond vide ◦)' : '|1⟩';
+          const extra = gate.u === 'H' ? ' Si le contrôle est actif, la cible passe en superposition.' : '';
+          return `C-${U} (contrôle ${q(gate.control)} → cible ${q(gate.target)}) : applique ${U} à ${q(gate.target)} uniquement si ${q(gate.control)} vaut ${when}.${extra}`;
+        }
+        case 'UF':
+          return `Oracle U_f (x = ${q(gate.x)}, y = ${q(gate.y)}, ${ORACLE_F[gate.f].txt}) : |x, y⟩ ↦ |x, y ⊕ f(x)⟩.`;
         case 'CNOT':
           return `CNOT (${q(gate.control)} → ${q(gate.target)}) : inverse ${q(gate.target)} uniquement si ${q(gate.control)} vaut |1⟩.`;
         case 'CZ':
@@ -982,63 +1177,48 @@
      * 5. EXEMPLES CÉLÈBRES & GÉNÉRATEUR D'EXERCICES ALÉATOIRES
      * ========================================================================= */
 
+    // Raccourcis de construction (fils internes 0, 1, 2 = q₁, q₂, q₃)
+    const G = {
+      H: (t) => ({ type: 'H', target: t }),
+      X: (t) => ({ type: 'X', target: t }),
+      Z: (t) => ({ type: 'Z', target: t }),
+      CNOT: (c0, t) => ({ type: 'CNOT', control: c0, target: t }),
+      CZ: (a, b) => ({ type: 'CZ', q1: a, q2: b }),
+      SWAP: (a, b) => ({ type: 'SWAP', q1: a, q2: b }),
+      CU: (u, c0, t, ctrl0 = false) => ({ type: 'CU', u, control: c0, target: t, ctrl0 }),
+      UF: (f, x, y) => ({ type: 'UF', f, x, y }),
+      TOF: (a, b, t) => ({ type: 'TOFFOLI', c1: a, c2: b, target: t }),
+    };
+
+    /**
+     * Exemples célèbres, regroupés comme la fiche. « compare » : circuit B de l'outil d'équivalence (⟷),
+     * « measured » : fils mesurés en fin de circuit, « section » : renvoi à la fiche.
+     */
     const FAMOUS_EXAMPLES = [
-      {
-        id: 'bell',
-        label: 'État de Bell (|Φ⁺⟩)',
-        nQubits: 2,
-        inputs: ['0', '0'],
-        gates: [
-          { id: 'e1', type: 'H', target: 0 },
-          { id: 'e2', type: 'CNOT', control: 0, target: 1 },
-        ],
-      },
-      {
-        id: 'swap-3cnot',
-        label: 'SWAP par 3 CNOT (porte classique)',
-        nQubits: 2,
-        inputs: ['1', '0'],
-        gates: [
-          { id: 'e1', type: 'CNOT', control: 0, target: 1 },
-          { id: 'e2', type: 'CNOT', control: 1, target: 0 },
-          { id: 'e3', type: 'CNOT', control: 0, target: 1 },
-        ],
-      },
-      {
-        id: 'cnot-hczh',
-        label: 'CNOT via H – CZ – H (porte classique)',
-        nQubits: 2,
-        inputs: ['1', '0'],
-        gates: [
-          { id: 'e1', type: 'H', target: 1 },
-          { id: 'e2', type: 'CZ', q1: 0, q2: 1 },
-          { id: 'e3', type: 'H', target: 1 },
-        ],
-      },
-      {
-        id: 'cnot-inv',
-        label: 'Inversion de CNOT (4 Hadamard)',
-        nQubits: 2,
-        inputs: ['0', '1'],
-        gates: [
-          { id: 'e1', type: 'H', target: 0 },
-          { id: 'e2', type: 'H', target: 1 },
-          { id: 'e3', type: 'CNOT', control: 0, target: 1 },
-          { id: 'e4', type: 'H', target: 0 },
-          { id: 'e5', type: 'H', target: 1 },
-        ],
-      },
-      {
-        id: 'superpos-cz',
-        label: 'Superposition + C-Phase(π)',
-        nQubits: 2,
-        inputs: ['0', '0'],
-        gates: [
-          { id: 'e1', type: 'H', target: 0 },
-          { id: 'e2', type: 'H', target: 1 },
-          { id: 'e3', type: 'CZ', q1: 0, q2: 1 },
-        ],
-      },
+      { id: 'lecture-beta10', group: 'Lire un circuit (§17)', label: 'Lecture : H₁, CNOT₁→₂, Z₂ → |β₁₀⟩', nQubits: 2, inputs: ['0', '0'], gates: [G.H(0), G.CNOT(0, 1), G.Z(1)] },
+      { id: 'hxh', group: 'Portes à un qubit (§18)', label: 'HXH = Z', nQubits: 1, inputs: ['0'], gates: [G.H(0), G.X(0), G.H(0)], compare: [G.Z(0)] },
+      { id: 'swap-3cnot', group: 'Portes à plusieurs qubits (§19)', label: 'SWAP par 3 CNOT', nQubits: 2, inputs: ['1', '0'], gates: [G.CNOT(0, 1), G.CNOT(1, 0), G.CNOT(0, 1)], compare: [G.SWAP(0, 1)] },
+      { id: 'cz-hcnoth', group: 'Portes à plusieurs qubits (§19)', label: 'CZ = (I⊗H)·CNOT₁→₂·(I⊗H)', nQubits: 2, inputs: ['1', '1'], gates: [G.H(1), G.CNOT(0, 1), G.H(1)], compare: [G.CZ(0, 1)] },
+      { id: 'cnot-hczh', group: 'Portes à plusieurs qubits (§19)', label: 'CNOT₁→₂ = (I⊗H)·CZ·(I⊗H)', nQubits: 2, inputs: ['1', '0'], gates: [G.H(1), G.CZ(0, 1), G.H(1)], compare: [G.CNOT(0, 1)] },
+      { id: 'cnot-inv', group: 'Portes à plusieurs qubits (§19)', label: 'Inversion de CNOT (4 Hadamard) = CNOT₂→₁', nQubits: 2, inputs: ['0', '1'], gates: [G.H(0), G.H(1), G.CNOT(0, 1), G.H(0), G.H(1)], compare: [G.CNOT(1, 0)] },
+      { id: 'ctrl0', group: 'Portes à plusieurs qubits (§19)', label: 'Contrôle sur |0⟩ = (X⊗I)·CNOT₁→₂·(X⊗I)', nQubits: 2, inputs: ['0', '0'], gates: [G.X(0), G.CNOT(0, 1), G.X(0)], compare: [G.CU('X', 0, 1, true)] },
+      { id: 'prop-x', group: 'Portes à plusieurs qubits (§19)', label: 'Propagation de X : CNOT·(X⊗I)·CNOT = X⊗X', nQubits: 2, inputs: ['0', '0'], gates: [G.CNOT(0, 1), G.X(0), G.CNOT(0, 1)], compare: [G.X(0), G.X(1)] },
+      { id: 'prop-z', group: 'Portes à plusieurs qubits (§19)', label: 'Propagation de Z : CNOT·(I⊗Z)·CNOT = Z⊗Z', nQubits: 2, inputs: ['+', '+'], gates: [G.CNOT(0, 1), G.Z(1), G.CNOT(0, 1)], compare: [G.Z(0), G.Z(1)] },
+      { id: 'toffoli-v', group: 'Portes à plusieurs qubits (§19)', label: 'Toffoli généralisée avec V et V†', nQubits: 3, inputs: ['1', '1', '0'], gates: [G.CU('V', 1, 2), G.CNOT(0, 1), G.CU('Vdg', 1, 2), G.CNOT(0, 1), G.CU('V', 0, 2)], compare: [G.TOF(0, 1, 2)] },
+      { id: 'ctrl-xor', group: 'Portes à plusieurs qubits (§19)', label: 'Porte contrôlée par a ⊕ b (CNOT, C-H, CNOT)', nQubits: 3, inputs: ['0', '1', '0'], gates: [G.CNOT(0, 1), G.CU('H', 1, 2), G.CNOT(0, 1)] },
+      { id: 'superpos-cz', group: 'Portes à plusieurs qubits (§19)', label: 'Superposition + C-Phase(π)', nQubits: 2, inputs: ['0', '0'], gates: [G.H(0), G.H(1), G.CZ(0, 1)] },
+      { id: 'bell00', group: 'Préparer un état (§20)', label: 'Bell |β₀₀⟩ = (|00⟩+|11⟩)/√2', nQubits: 2, inputs: ['0', '0'], gates: [G.H(0), G.CNOT(0, 1)] },
+      { id: 'bell01', group: 'Préparer un état (§20)', label: 'Bell |β₀₁⟩ = (|01⟩+|10⟩)/√2', nQubits: 2, inputs: ['0', '0'], gates: [G.X(1), G.H(0), G.CNOT(0, 1)] },
+      { id: 'bell10', group: 'Préparer un état (§20)', label: 'Bell |β₁₀⟩ = (|00⟩−|11⟩)/√2', nQubits: 2, inputs: ['0', '0'], gates: [G.X(0), G.H(0), G.CNOT(0, 1)] },
+      { id: 'bell11', group: 'Préparer un état (§20)', label: 'Bell |β₁₁⟩ = (|01⟩−|10⟩)/√2', nQubits: 2, inputs: ['0', '0'], gates: [G.X(0), G.X(1), G.H(0), G.CNOT(0, 1)] },
+      { id: 'ghz-minus', group: 'Préparer un état (§20)', label: 'GHZ avec signe − : (|000⟩−|111⟩)/√2', nQubits: 3, inputs: ['0', '0', '0'], gates: [G.X(0), G.H(0), G.CNOT(0, 1), G.CNOT(0, 2)] },
+      { id: 'prep-010-101', group: 'Préparer un état (§20)', label: 'Préparer (|010⟩+|101⟩)/√2', nQubits: 3, inputs: ['0', '0', '0'], gates: [G.H(0), G.CNOT(0, 1), G.CNOT(0, 2), G.X(1)] },
+      { id: 'kickback', group: 'Suivre l’état (§21)', label: 'Rétroaction de phase : C-S sur |+⟩|1⟩', nQubits: 2, inputs: ['+', '1'], gates: [G.CU('S', 0, 1)] },
+      { id: 'parallel', group: 'Suivre l’état (§21)', label: 'Évaluation parallèle : U_f (H|0⟩ ⊗ |0⟩), f = x', nQubits: 2, inputs: ['0', '0'], gates: [G.H(0), G.UF('id', 0, 1)] },
+      { id: 'deutsch-0', group: 'Suivre l’état (§21)', label: 'Deutsch, f = 0 (constante)', nQubits: 2, inputs: ['0', '1'], gates: [G.H(0), G.H(1), G.UF('0', 0, 1), G.H(0)], measured: [true, false] },
+      { id: 'deutsch-1', group: 'Suivre l’état (§21)', label: 'Deutsch, f = 1 (constante)', nQubits: 2, inputs: ['0', '1'], gates: [G.H(0), G.H(1), G.UF('1', 0, 1), G.H(0)], measured: [true, false] },
+      { id: 'deutsch-id', group: 'Suivre l’état (§21)', label: 'Deutsch, f = x (équilibrée)', nQubits: 2, inputs: ['0', '1'], gates: [G.H(0), G.H(1), G.UF('id', 0, 1), G.H(0)], measured: [true, false] },
+      { id: 'deutsch-not', group: 'Suivre l’état (§21)', label: 'Deutsch, f = x̄ (équilibrée)', nQubits: 2, inputs: ['0', '1'], gates: [G.H(0), G.H(1), G.UF('not', 0, 1), G.H(0)], measured: [true, false] },
     ];
 
     const randItem = (arr) => arr[Math.floor(Math.random() * arr.length)];
@@ -1049,6 +1229,14 @@
       if (['H', 'X', 'Y', 'Z'].includes(g1.type)) return g1.target === g2.target;
       if (g1.type === 'CNOT') return g1.control === g2.control && g1.target === g2.target;
       if (g1.type === 'TOFFOLI') return g1.target === g2.target;
+      if (g1.type === 'CU') {
+        if (g1.control !== g2.control || g1.target !== g2.target || !!g1.ctrl0 !== !!g2.ctrl0) return false;
+        // CH, CY (et CNOT ◦) sont leurs propres inverses ; CS et CT ne le sont pas (CS² = CZ, CT² = CS)…
+        if (g1.u === g2.u) return ['H', 'Y', 'X'].includes(g1.u);
+        // … mais CS suivie de CS† (ou CT puis CT†, CV puis CV†) s'annule aussi : on l'évite de même
+        const inv = { S: 'Sdg', Sdg: 'S', T: 'Tdg', Tdg: 'T', V: 'Vdg', Vdg: 'V' };
+        return inv[g1.u] === g2.u;
+      }
       if (g1.type === 'CZ' || g1.type === 'SWAP') {
         return (
           (g1.q1 === g2.q1 && g1.q2 === g2.q2) ||
@@ -1056,6 +1244,45 @@
         );
       }
       return false;
+    }
+
+    /** Porte aléatoire d'un type donné de la réserve, sur n qubits. */
+    function makeRandomGate(kind, n, id) {
+      const others = (q) => Array.from({ length: n }, (_, i) => i).filter((i) => i !== q);
+      if (['H', 'X', 'Y', 'Z', 'S', 'T'].includes(kind)) return { id, type: kind, target: randInt(0, n - 1) };
+      if (kind === 'CNOT') {
+        const c0 = randInt(0, n - 1);
+        return { id, type: 'CNOT', control: c0, target: randItem(others(c0)) };
+      }
+      if (CU_PALETTE[kind]) {
+        const c0 = randInt(0, n - 1), d = CU_PALETTE[kind];
+        return { id, type: 'CU', u: d.u, ctrl0: !!d.ctrl0, control: c0, target: randItem(others(c0)) };
+      }
+      if (['CZ', 'SWAP', 'CPHASE_2', 'CPHASE_4'].includes(kind)) {
+        const a = randInt(0, n - 1), b = randItem(others(a));
+        const q1 = Math.min(a, b), q2 = Math.max(a, b);
+        if (kind === 'CZ' || kind === 'SWAP') return { id, type: kind, q1, q2 };
+        return { id, type: 'CPHASE', q1, q2, angle: kind === 'CPHASE_2' ? Math.PI / 2 : Math.PI / 4 };
+      }
+      if (kind === 'TOFFOLI') {
+        const target = randInt(0, 2), ctrls = [0, 1, 2].filter((i) => i !== target);
+        return { id, type: 'TOFFOLI', c1: ctrls[0], c2: ctrls[1], target };
+      }
+      return null;
+    }
+
+    /** Tire une suite de portes sans paire consécutive qui s'annule. */
+    function randomGateSequence(pool, n, count, prefix) {
+      const gates = [];
+      for (let guard = 0; gates.length < count && guard < count * 80; guard++) {
+        let candidate = null;
+        for (let tries = 0; tries < 40; tries++) {
+          candidate = makeRandomGate(randItem(pool), n, `${prefix}-${gates.length}-${Math.random().toString(36).slice(2, 7)}`);
+          if (!isSelfInversePair(gates[gates.length - 1], candidate)) break;
+        }
+        if (candidate && !isSelfInversePair(gates[gates.length - 1], candidate)) gates.push(candidate);
+      }
+      return gates;
     }
 
     /**
@@ -1075,58 +1302,16 @@
       } else if (difficulty === 'normal') {
         nQubits = 2;
         numGates = randInt(3, 5);
-        pool = ['H', 'X', 'Y', 'Z', 'S', 'CNOT', 'CZ', 'SWAP'];
+        pool = ['H', 'X', 'Y', 'Z', 'S', 'CNOT', 'CZ', 'SWAP', 'CH', 'CY', 'CS', 'CSdg', 'CNOT0'];
       } else {
         nQubits = Math.random() < 0.45 ? 3 : 2;
         numGates = randInt(5, 7);
-        pool = ['H', 'X', 'Y', 'Z', 'S', 'T', 'CNOT', 'CZ', 'CPHASE_2', 'CPHASE_4', 'SWAP'];
+        pool = ['H', 'X', 'Y', 'Z', 'S', 'T', 'CNOT', 'CZ', 'CPHASE_2', 'CPHASE_4', 'SWAP', 'CH', 'CY', 'CS', 'CT', 'CSdg', 'CTdg', 'CNOT0'];
         if (nQubits === 3) pool.push('TOFFOLI');
       }
 
       const inputs = Array.from({ length: nQubits }, () => (Math.random() < 0.5 ? '0' : '1'));
-      const gates = [];
-
-      for (let step = 0, guard = 0; gates.length < numGates && guard < numGates * 80; guard++) {
-        step = gates.length;
-        let candidate = null;
-        for (let tries = 0; tries < 40; tries++) {
-          const kind = randItem(pool);
-          const id = `tr-${step}-${Math.random().toString(36).slice(2, 7)}`;
-          if (['H', 'X', 'Y', 'Z', 'S', 'T'].includes(kind)) {
-            candidate = { id, type: kind, target: randInt(0, nQubits - 1) };
-          } else if (kind === 'CNOT') {
-            const ctrl = randInt(0, nQubits - 1);
-            const others = Array.from({ length: nQubits }, (_, i) => i).filter((i) => i !== ctrl);
-            candidate = { id, type: 'CNOT', control: ctrl, target: randItem(others) };
-          } else if (kind === 'CZ' || kind === 'SWAP' || kind === 'CPHASE_2' || kind === 'CPHASE_4') {
-            const q1 = randInt(0, nQubits - 1);
-            const others = Array.from({ length: nQubits }, (_, i) => i).filter((i) => i !== q1);
-            const q2 = randItem(others);
-            if (kind === 'CZ' || kind === 'SWAP') {
-              candidate = { id, type: kind, q1: Math.min(q1, q2), q2: Math.max(q1, q2) };
-            } else {
-              candidate = {
-                id,
-                type: 'CPHASE',
-                q1: Math.min(q1, q2),
-                q2: Math.max(q1, q2),
-                angle: kind === 'CPHASE_2' ? Math.PI / 2 : Math.PI / 4,
-              };
-            }
-          } else if (kind === 'TOFFOLI') {
-            const target = randInt(0, 2);
-            const ctrls = [0, 1, 2].filter((i) => i !== target);
-            candidate = { id, type: 'TOFFOLI', c1: ctrls[0], c2: ctrls[1], target };
-          }
-
-          const prev = gates[gates.length - 1];
-          if (isSelfInversePair(prev, candidate)) continue;
-          break;
-        }
-        if (candidate && !isSelfInversePair(gates[gates.length - 1], candidate)) {
-          gates.push(candidate);
-        }
-      }
+      const gates = randomGateSequence(pool, nQubits, numGates, 'tr');
 
       const initState = buildInitialState(inputs);
       const { finalState, steps } = simulateCircuit(initState, gates, nQubits);
@@ -1142,9 +1327,9 @@
         distractorMap.set(key, st);
       };
 
-      // Stratégie 1 : Inverser contrôle/cible d'une CNOT
+      // Stratégie 1 : Inverser contrôle/cible d'une CNOT ou d'une porte contrôlée
       gates.forEach((g, idx) => {
-        if (g.type === 'CNOT' && distractorMap.size < 3) {
+        if ((g.type === 'CNOT' || g.type === 'CU') && distractorMap.size < 3) {
           const mod = gates.map((item, i) =>
             i === idx ? { ...item, control: item.target, target: item.control } : item
           );
@@ -1154,7 +1339,8 @@
 
       // Stratégie 2 : Oublier une porte de phase ou Z
       gates.forEach((g, idx) => {
-        if (['Z', 'CZ', 'S', 'T', 'CPHASE'].includes(g.type) && distractorMap.size < 3) {
+        const isPhase = ['Z', 'CZ', 'S', 'T', 'CPHASE'].includes(g.type) || (g.type === 'CU' && ['S', 'T', 'Sdg', 'Tdg'].includes(g.u));
+        if (isPhase && distractorMap.size < 3) {
           const mod = gates.filter((_, i) => i !== idx);
           tryAddState(simulateCircuit(initState, mod, nQubits).finalState);
         }
@@ -1203,6 +1389,7 @@
       ]);
 
       return {
+        kind: 'state',
         difficulty,
         nQubits,
         inputs,
@@ -1214,13 +1401,108 @@
       };
     }
 
+    /** Exercice « préparer un état » (fiche §20) : quel circuit, appliqué à |0…0⟩, fabrique l'état cible ? */
+    function generatePrepExercise(difficulty) {
+      const n = difficulty === 'facile' ? 2 : difficulty === 'normal' ? (Math.random() < 0.5 ? 2 : 3) : 3;
+      const src = difficulty === 'facile' ? 0 : randInt(0, n - 1);
+      const minus = difficulty === 'facile' ? false : Math.random() < 0.5;
+      const opp = Array.from({ length: n }, (_, q) => q !== src && Math.random() < 0.5);
+      const others = Array.from({ length: n }, (_, q) => q).filter((q) => q !== src);
+      // Méthode de la fiche : [X] puis H sur la source, CNOT depuis la source, X sur les qubits opposés
+      const build = (o) => {
+        const gs = [];
+        if (o.minus && !o.xAfterH) gs.push({ type: 'X', target: src });
+        gs.push({ type: 'H', target: src });
+        if (o.minus && o.xAfterH) gs.push({ type: 'X', target: src });
+        for (const q of others) {
+          if (q === o.missing) continue;
+          gs.push(q === o.reversed ? { type: 'CNOT', control: q, target: src } : { type: 'CNOT', control: src, target: q });
+        }
+        for (const q of others) if (o.opp[q]) gs.push({ type: 'X', target: q });
+        return gs.map((g, i) => ({ ...g, id: `pr-${i}-${Math.random().toString(36).slice(2, 7)}` }));
+      };
+      const base = { minus, opp, xAfterH: false, reversed: -1, missing: -1 };
+      const gates = build(base);
+      const inputs = Array.from({ length: n }, () => '0');
+      const initState = buildInitialState(inputs);
+      const { finalState, steps } = simulateCircuit(initState, gates, n);
+      const variants = [{ ...base, minus: !minus }];
+      for (const q of others) variants.push({ ...base, opp: opp.map((v, i) => (i === q ? !v : v)) });
+      if (minus) variants.push({ ...base, xAfterH: true });
+      for (const q of others) variants.push({ ...base, reversed: q });
+      if (n === 3) for (const q of others) variants.push({ ...base, missing: q });
+      const opts = [];
+      for (const v of shuffleArr(variants)) {
+        if (opts.length >= 3) break;
+        const gs = build(v);
+        const st = simulateCircuit(initState, gs, n).finalState;
+        if (samePhase(st, finalState) || opts.some((o) => samePhase(o.state, st))) continue;
+        opts.push({ isCorrect: false, gates: gs, state: st });
+      }
+      return {
+        kind: 'prep', difficulty, nQubits: n, inputs, gates, initState, finalState, steps, src, minus, opp,
+        options: shuffleArr([{ isCorrect: true, gates, state: finalState }, ...opts]),
+      };
+    }
+
+    /** Exercice « lire un circuit » (fiche §17) : opérateur de chaque colonne et opérateur total. */
+    function generateOpsExercise(difficulty) {
+      const n = difficulty === 'difficile' && Math.random() < 0.5 ? 3 : 2;
+      const count = difficulty === 'facile' ? randInt(2, 3) : difficulty === 'normal' ? 3 : randInt(3, 4);
+      const pool = difficulty === 'facile'
+        ? ['H', 'X', 'Z', 'CNOT']
+        : difficulty === 'normal'
+          ? ['H', 'X', 'Y', 'Z', 'S', 'CNOT', 'CZ', 'SWAP', 'CH']
+          : ['H', 'X', 'Y', 'Z', 'S', 'T', 'CNOT', 'CZ', 'CH', 'CS', 'CNOT0', ...(n === 3 ? ['TOFFOLI'] : [])];
+      const sameOp = (g1, g2) => ['exact', 'phase'].includes(compareCircuits({ nQubits: n, gates: g1 }, { nQubits: n, gates: g2 }).kind);
+      for (let attempt = 0; attempt < 60; attempt++) {
+        const gates = randomGateSequence(pool, n, count, 'op');
+        if (!gates.some((g) => ONE_Q.includes(g.type)) || !gates.some((g) => !ONE_Q.includes(g.type))) continue;
+        const cands = [gates.slice().reverse()]; // ordre du temps au lieu de l'ordre inverse
+        gates.forEach((g, i) => {
+          if (ONE_Q.includes(g.type)) {
+            // mauvais fil dans le produit tensoriel (A ⊗ B ≠ B ⊗ A)
+            for (let q = 0; q < n; q++) if (q !== g.target) cands.push(gates.map((h, j) => (j === i ? { ...h, target: q } : h)));
+          }
+          if (g.type === 'CNOT' || g.type === 'CU') cands.push(gates.map((h, j) => (j === i ? { ...h, control: h.target, target: h.control } : h)));
+        });
+        const correctExpr = circuitExprLatex(gates, n);
+        const opts = [];
+        for (const gs of shuffleArr(cands)) {
+          if (opts.length >= 3) break;
+          const e = circuitExprLatex(gs, n);
+          if (e === correctExpr || opts.some((o) => o.expr === e)) continue;
+          if (sameOp(gs, gates) || opts.some((o) => sameOp(o.gates, gs))) continue;
+          opts.push({ isCorrect: false, gates: gs, expr: e });
+        }
+        if (opts.length < 3) continue;
+        const inputs = Array.from({ length: n }, () => '0');
+        const initState = buildInitialState(inputs);
+        const { finalState, steps } = simulateCircuit(initState, gates, n);
+        return {
+          kind: 'ops', difficulty, nQubits: n, inputs, gates, initState, finalState, steps,
+          options: shuffleArr([{ isCorrect: true, gates, expr: correctExpr }, ...opts]),
+        };
+      }
+      return generateTrainingExercise(difficulty); // repli (n'arrive pas en pratique)
+    }
+
+    /** Aiguillage selon le type d'exercice choisi. */
+    function generateExercise(type, difficulty) {
+      if (type === 'prep') return generatePrepExercise(difficulty);
+      if (type === 'ops') return generateOpsExercise(difficulty);
+      return generateTrainingExercise(difficulty);
+    }
+
     /* =========================================================================
      * 6. ÉTAT GLOBAL DE L'APPLICATION
      * ========================================================================= */
 
     const appState = {
-      mode: 'editor', // 'editor' | 'training'
+      mode: 'editor', // 'editor' | 'training' | 'course'
       imagUnit: 'j',  // 'j' | 'i'
+      compare: { A: null, B: null }, // outil d'équivalence de deux circuits (⟷)
+      courseOpen: { lire: true }, // sections dépliées du rappel de cours
 
       editor: {
         nQubits: 2,
@@ -1229,19 +1511,23 @@
           { id: 'init-1', type: 'H', target: 0 },
           { id: 'init-2', type: 'CNOT', control: 0, target: 1 },
         ],
+        measured: [false, false], // mesure finale (base {|0⟩,|1⟩}) sur chaque fil
         selectedGateType: 'H',
         paramTarget: 0,
         paramControl: 0,
         paramQ2: 1,
         paramAngle: Math.PI / 2,
         customPiFrac: '',
+        paramCtrl0: false, // porte contrôlée : contrôle sur |0⟩ (rond vide)
+        paramF: 'id', // oracle U_f : fonction f choisie
         selectedGateId: null,
         editingGateId: null,
-        resultTab: 'probs', // 'probs' | 'steps' | 'table'
+        resultTab: 'probs', // 'probs' | 'steps' | 'table' | 'matrices' | 'meas'
       },
 
       training: {
         difficulty: 'facile',
+        exType: 'state', // 'state' (calculer l'état final) | 'prep' (préparer un état, §20) | 'ops' (opérateurs des colonnes, §17)
         exercise: generateTrainingExercise('facile'),
         selectedOptionIdx: null,
         hintLevel: 0,
@@ -1264,22 +1550,30 @@
       S: { fill: '#F3E8FF', stroke: '#9333EA', text: '#6B21A8' },
       T: { fill: '#FAE8FF', stroke: '#C026D3', text: '#86198F' },
       P: { fill: '#FCE7F3', stroke: '#DB2777', text: '#9D174D' },
+      V: { fill: '#DCFCE7', stroke: '#16A34A', text: '#166534' },
+      Vdg: { fill: '#DCFCE7', stroke: '#16A34A', text: '#166534' },
+      Sdg: { fill: '#F3E8FF', stroke: '#9333EA', text: '#6B21A8' },
+      Tdg: { fill: '#FAE8FF', stroke: '#C026D3', text: '#86198F' },
+      UF: { fill: '#E0F2FE', stroke: '#0284C7', text: '#075985' },
     };
 
-    function renderCircuitSVG({ nQubits, inputs, gates, editable = false, activeStep = null }) {
+    function renderCircuitSVG({ nQubits, inputs, gates, editable = false, activeStep = null, measured = [], compact = false, svgId = '' }) {
       const leftMargin = 108;
       const stepWidth = 84;
       const wireSpacing = 62;
       const topMargin = 54;
       const bottomMargin = 32;
-      const rightMargin = 56;
+      const anyMeasured = measured.some(Boolean);
+      const rightMargin = anyMeasured ? 110 : 56;
 
-      const totalWidth = Math.max(460, leftMargin + Math.max(gates.length, 1) * stepWidth + rightMargin);
+      const totalWidth = Math.max(compact ? 300 : 460, leftMargin + Math.max(gates.length, 1) * stepWidth + rightMargin);
+      // Position du symbole de mesure : juste après la dernière porte
+      const meterX = leftMargin + Math.max(gates.length, 1) * stepWidth + 34;
       const totalHeight = topMargin + (nQubits - 1) * wireSpacing + bottomMargin + 20;
       const wireY = (q) => topMargin + q * wireSpacing;
 
       // Étiquettes d'étapes
-      const stepLabels = gates
+      const stepLabels = compact ? '' : gates
         .map((g, idx) => {
           const cx = leftMargin + idx * stepWidth + stepWidth / 2;
           const isHighlighted = activeStep === idx + 1;
@@ -1306,7 +1600,7 @@
             <text x="20" y="${y + 5}" font-size="14" font-weight="600" font-family="JetBrains Mono, monospace" fill="#475569">
               q${SUBSCRIPTS[q]}
             </text>
-            <g ${editable ? `data-action="toggle-input" data-q="${q}" class="cursor-pointer" role="button" tabindex="0" aria-label="Entrée de q${q} : |${escapeHtml(inputs[q])}⟩ (Entrée pour changer)"` : ''}>
+            <g ${editable ? `data-action="toggle-input" data-q="${q}" class="cursor-pointer" role="button" tabindex="0" aria-label="Entrée de q${q + 1} : |${escapeHtml(inputs[q])}⟩ (Entrée pour changer)"` : ''}>
               <rect x="48" y="${y - 16}" width="42" height="32" rx="8"
                 fill="${editable ? '#F1F5F9' : '#EEF2FF'}"
                 stroke="${editable ? '#CBD5E1' : '#C7D2FE'}"
@@ -1316,10 +1610,27 @@
                 |${escapeHtml(inputs[q])}⟩
               </text>
             </g>
-            <line x1="90" y1="${y}" x2="${totalWidth - 20}" y2="${y}" stroke="#334155" stroke-width="2" />
+            <line x1="90" y1="${y}" x2="${measured[q] ? meterX - 17 : totalWidth - 20}" y2="${y}" stroke="#334155" stroke-width="2" />
+            ${measured[q] ? drawMeter(q, y) : ''}
           </g>
         `;
       }).join('');
+
+      /** Symbole de mesure dans la base {|0⟩, |1⟩} ; le résultat classique sort par un double trait. */
+      function drawMeter(q, y) {
+        const attrs = editable
+          ? `data-action="toggle-measure" data-q="${q}" class="cursor-pointer" role="button" tabindex="0" aria-label="Retirer la mesure de q${q + 1}"`
+          : '';
+        return `
+          <g ${attrs}>
+            <line x1="${meterX + 17}" y1="${y - 2.5}" x2="${totalWidth - 20}" y2="${y - 2.5}" stroke="#334155" stroke-width="1.6" />
+            <line x1="${meterX + 17}" y1="${y + 2.5}" x2="${totalWidth - 20}" y2="${y + 2.5}" stroke="#334155" stroke-width="1.6" />
+            <rect x="${meterX - 17}" y="${y - 15}" width="34" height="30" rx="6" fill="#FFFFFF" stroke="#0F172A" stroke-width="2" />
+            <path d="M ${meterX - 11} ${y + 7} A 11 11 0 0 1 ${meterX + 11} ${y + 7}" fill="none" stroke="#0F172A" stroke-width="1.8" />
+            <line x1="${meterX}" y1="${y + 7}" x2="${meterX + 8}" y2="${y - 8}" stroke="#0F172A" stroke-width="1.8" />
+            <text x="${totalWidth - 24}" y="${y - 7}" text-anchor="end" font-size="10" font-weight="600" fill="#64748B">bit</text>
+          </g>`;
+      }
 
       // Message circuit vide
       const emptyMsg =
@@ -1331,10 +1642,7 @@
 
       // Portes
       // Fil le plus haut touché par une porte (pour placer le badge de suppression à côté)
-      const topWire = (g) => {
-        const qs = [g.target, g.control, g.q1, g.q2, g.c1, g.c2, g.t1, g.t2].filter((v) => v !== undefined);
-        return Math.min(...qs);
-      };
+      const topWire = (g) => Math.min(...gateWires(g));
 
       const gateEls = gates
         .map((g, idx) => {
@@ -1365,10 +1673,60 @@
             : '';
 
 
-          if (['H', 'X', 'Y', 'Z', 'S', 'T', 'P'].includes(g.type)) {
+          if (g.type === 'CU') {
+            // Porte contrôlée générique : • (ou ◦ pour un contrôle sur |0⟩) relié à une boîte U sur la cible.
+            // Le trait vertical traverse les fils intermédiaires sans y porter de symbole.
+            const yc = wireY(g.control);
+            const yt = wireY(g.target);
+            const st = GATE_COLORS[g.u] || GATE_COLORS.X;
+            const ctrl = g.ctrl0
+              ? `<circle cx="${cx}" cy="${yc}" r="6.5" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2" />`
+              : `<circle cx="${cx}" cy="${yc}" r="6" fill="#0F172A" />`;
+            const tgt = g.u === 'X'
+              ? `<circle cx="${cx}" cy="${yt}" r="14" fill="white" stroke="#0F172A" stroke-width="2.2" />
+                 <line x1="${cx - 10}" y1="${yt}" x2="${cx + 10}" y2="${yt}" stroke="#0F172A" stroke-width="2" />
+                 <line x1="${cx}" y1="${yt - 10}" x2="${cx}" y2="${yt + 10}" stroke="#0F172A" stroke-width="2" />`
+              : `<rect x="${cx - 19}" y="${yt - 19}" width="38" height="38" rx="8" fill="${st.fill}" stroke="${st.stroke}" stroke-width="2" />
+                 <text x="${cx}" y="${yt + 5.5}" text-anchor="middle" font-size="15" font-weight="700" font-family="JetBrains Mono, monospace" fill="${st.text}">${escapeHtml(U_TXT[g.u])}</text>`;
+            return `
+              <g ${clickableAttr}>
+                <line x1="${cx}" y1="${yc}" x2="${cx}" y2="${yt}" stroke="#0F172A" stroke-width="2.2" />
+                ${ctrl}
+                ${tgt}
+              </g>
+            `;
+          }
+
+          if (g.type === 'UF') {
+            // Oracle U_f : boîte sur plusieurs fils, |x, y⟩ ↦ |x, y ⊕ f(x)⟩
+            const yx = wireY(g.x);
+            const yy = wireY(g.y);
+            const top = Math.min(yx, yy) - 22;
+            const bot = Math.max(yx, yy) + 22;
+            const st = GATE_COLORS.UF;
+            const mids = [];
+            for (let q = Math.min(g.x, g.y) + 1; q < Math.max(g.x, g.y); q++) {
+              // Fil intermédiaire non touché : il reste visible à travers la boîte
+              mids.push(`<line x1="${cx - 27}" y1="${wireY(q)}" x2="${cx + 27}" y2="${wireY(q)}" stroke="#334155" stroke-width="2" stroke-dasharray="5 3" />`);
+            }
+            // Étiquette centrée, ou dans la moitié haute si un fil intermédiaire traverse la boîte
+            const labelY = mids.length ? (Math.min(yx, yy) + wireY(Math.min(g.x, g.y) + 1)) / 2 - 2 : (top + bot) / 2 + 1;
+            return `
+              <g ${clickableAttr}>
+                <rect x="${cx - 27}" y="${top}" width="54" height="${bot - top}" rx="8" fill="${st.fill}" stroke="${st.stroke}" stroke-width="2" />
+                ${mids.join('')}
+                <text x="${cx - 22}" y="${yx + 4}" font-size="10" font-weight="700" fill="${st.text}">x</text>
+                <text x="${cx - 22}" y="${yy + 4}" font-size="10" font-weight="700" fill="${st.text}">y</text>
+                <text x="${cx + 4}" y="${labelY}" text-anchor="middle" font-size="15" font-weight="700" font-family="JetBrains Mono, monospace" fill="${st.text}">U<tspan font-size="10" dy="4">f</tspan></text>
+                <text x="${cx + 4}" y="${labelY + 15}" text-anchor="middle" font-size="9" font-weight="600" fill="${st.text}">f=${escapeHtml({ '0': '0', '1': '1', id: 'x', not: 'x̄' }[g.f])}</text>
+              </g>
+            `;
+          }
+
+          if (ONE_Q.includes(g.type)) {
             const y = wireY(g.target);
             const style = GATE_COLORS[g.type] || GATE_COLORS.X;
-            const label = g.type === 'P' ? 'P' : g.type;
+            const label = { P: 'R', Vdg: 'V†' }[g.type] || g.type;
             return `
               <g ${clickableAttr}>
                 <rect x="${cx - 21}" y="${y - 21}" width="42" height="42" rx="8"
@@ -1481,6 +1839,7 @@
             width="${totalWidth}"
             height="${totalHeight}"
             viewBox="0 0 ${totalWidth} ${totalHeight}"
+            ${svgId ? `id="${svgId}"` : ''}
             class="mx-auto select-none block"
           >
             ${stepLabels}
@@ -1543,6 +1902,167 @@
           </div>
         </div>
       `;
+    }
+
+    /** Matrice en LaTeX, par blocs (séparation au milieu dès 2 qubits), avec facteur commun si tous les modules non nuls sont égaux. */
+    function latexMatrix(U, u) {
+      const d = U.length, h = d >> 1;
+      const nz = [];
+      U.forEach((r) => r.forEach((z) => { if (!cIsZero(z)) nz.push(z); }));
+      let factor = '', scale = 1;
+      if (nz.length) {
+        const m0 = cAbs(nz[0]);
+        if (nz.every((z) => Math.abs(cAbs(z) - m0) < 1e-9)) {
+          const r = latexRadial(m0);
+          if (r && r !== '1') { factor = r; scale = 1 / m0; }
+        }
+      }
+      const cell = (z) => (cIsZero(z) ? '0' : latexNum(cScale(z, scale), u));
+      const blocks = d >= 4;
+      const spec = blocks ? 'c'.repeat(h) + '|' + 'c'.repeat(h) : 'c'.repeat(d);
+      const rows = U.map((row, i) => (blocks && i === h ? '\\hline ' : '') + row.map(cell).join('&'));
+      return `${factor}\\left(\\begin{array}{${spec}}${rows.join('\\\\')}\\end{array}\\right)`;
+    }
+
+    /** Opérateur d'une colonne : produit tensoriel avec I sur les fils vides (fil du haut à gauche). */
+    function columnOperatorLatex(g, n) {
+      if (ONE_Q.includes(g.type)) {
+        const lab = g.type === 'P' ? `R(${latexAngle(g.angle ?? Math.PI)})` : g.type === 'Vdg' ? 'V^{\\dagger}' : g.type;
+        return Array.from({ length: n }, (_, q) => (q === g.target ? lab : 'I')).join('\\otimes ');
+      }
+      const ws = gateWires(g), lo = Math.min(...ws), hi = Math.max(...ws);
+      const name = gateSym(g);
+      if (hi - lo + 1 !== ws.length) return name; // porte entre fils non voisins : pas de produit tensoriel simple
+      const parts = [];
+      for (let q = 0; q < lo; q++) parts.push('I');
+      parts.push(name);
+      for (let q = hi + 1; q < n; q++) parts.push('I');
+      return parts.join('\\otimes ');
+    }
+    const isNonAdjacent = (g) => { const ws = gateWires(g); return ws.length > 1 && Math.max(...ws) - Math.min(...ws) + 1 !== ws.length; };
+
+    /** Opérateur total d'un circuit écrit dans l'ordre inverse : M_k ⋯ M_1. */
+    function circuitExprLatex(gates, n) {
+      if (!gates.length) return 'I';
+      return gates.map((g) => {
+        const e = columnOperatorLatex(g, n);
+        return gates.length > 1 && e.includes('\\otimes') ? `(${e})` : e;
+      }).reverse().join('\\,');
+    }
+
+    /** Onglet « Matrices » : opérateur et matrice de chaque colonne, puis opérateur total (ordre inverse). */
+    function renderMatricesPanel(gates, n, u) {
+      const intro = `<p class="text-xs text-slate-600 leading-relaxed">Chaque colonne du circuit est un opérateur : produit tensoriel des portes avec ${tex('I')} sur les fils vides (fil du haut à gauche), ou porte contrôlée. L’opérateur total s’écrit dans l’ordre inverse du temps : ${tex('U=M_k\\cdots M_2M_1')}. Les matrices sont écrites dans la base ${tex(`\\ket{${'0'.repeat(n)}},\\dots,\\ket{${'1'.repeat(n)}}`)}${n >= 2 ? ', par blocs (le trait sépare les blocs du premier qubit)' : ''}.</p>`;
+      if (!gates.length) return `<div class="space-y-3">${intro}${tex(`U=I_{${1 << n}}`, true)}</div>`;
+      const cols = gates.map((g, k) => {
+        const M = computeCircuitUnitary([g], n);
+        const note = isNonAdjacent(g)
+          ? `<p class="text-[11px] text-slate-500">Porte entre fils non voisins : le fil traversé par le trait subit ${tex('I')} ; la matrice ci-dessous en tient compte.</p>`
+          : '';
+        return `<div class="p-3 rounded-xl bg-white border border-slate-200 space-y-1 min-w-0 max-w-full overflow-hidden">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-block px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 font-bold text-xs">Colonne ${k + 1}</span>
+            <span class="text-xs text-slate-700">${escapeHtml(describeGateAction(g, u).split(' :')[0])}</span>
+          </div>
+          ${tex(`M_{${k + 1}}=${columnOperatorLatex(g, n)}=${latexMatrix(M, u)}`, true)}
+          ${note}
+        </div>`;
+      }).join('');
+      const U = computeCircuitUnitary(gates, n);
+      const order = gates.map((_, k) => `M_{${gates.length - k}}`).join('');
+      const total = `<div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1 min-w-0 max-w-full overflow-hidden">
+        <p class="font-semibold text-emerald-800 text-xs">Opérateur total (ordre inverse du circuit)</p>
+        ${tex(`U=${order}${gates.length > 1 ? '=' + circuitExprLatex(gates, n) : ''}`, true)}
+        ${tex(`U=${latexMatrix(U, u)}`, true)}
+        <p class="text-[11px] text-emerald-800">La colonne ${tex('\\ket{x}')} de ${tex('U')} est l’image de ${tex('\\ket{x}')} : c’est la table d’action écrite en matrice.</p>
+      </div>`;
+      return `<div class="space-y-3">${intro}${cols}${total}</div>`;
+    }
+
+    /** Onglet « Mesure » : probabilités de chaque résultat et état renormalisé après mesure (mesure finale). */
+    function renderMeasurementPanel(state, n, measured, u) {
+      const wires = measured.map((m, q) => (m ? q : -1)).filter((q) => q >= 0);
+      if (!wires.length) {
+        return `<p class="text-xs text-slate-600 leading-relaxed">Aucun fil n’est mesuré. Choisissez « M (mesure) » dans la palette, sélectionnez le fil, puis « Ajouter au circuit » : le symbole de mesure se place en fin de fil, suivi d’un double trait (bit classique). Pour le retirer, cliquez sur le symbole.</p>`;
+      }
+      const names = wires.map((q) => `q_{${q + 1}}`).join(',');
+      const cards = [];
+      for (let m = 0; m < 1 << wires.length; m++) {
+        const bits = wires.map((_, k) => (m >> (wires.length - 1 - k)) & 1);
+        const match = (x) => wires.every((q, k) => ((x >> (n - 1 - q)) & 1) === bits[k]);
+        const terms = [];
+        let pr = 0;
+        state.forEach((a, x) => { if (match(x) && !cIsZero(a)) { terms.push(cAbs2(a)); pr += cAbs2(a); } });
+        const outcome = wires.map((q, k) => `q_{${q + 1}}=${bits[k]}`).join(',\\ ');
+        if (pr < 1e-12) {
+          cards.push(`<div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70 text-xs text-slate-500">${tex(`${outcome}`)} : probabilité 0 (résultat impossible).</div>`);
+          continue;
+        }
+        const post = state.map((a, x) => (match(x) ? cScale(a, 1 / Math.sqrt(pr)) : c(0)));
+        cards.push(`<div class="p-3 rounded-xl bg-white border border-slate-200 space-y-1 min-w-0 max-w-full overflow-hidden text-xs">
+          <p class="font-semibold text-slate-700">Résultat ${tex(outcome)}</p>
+          ${tex(`p=${terms.map(latexFrac).join('+')}${terms.length > 1 ? '=' + latexFrac(pr) : ''}`, true)}
+          ${tex(`\\ket{\\psi'}=\\frac{1}{\\sqrt{p}}\\,\\Pi\\ket{\\psi}=${latexState(post, n, u)}`, true)}
+        </div>`);
+      }
+      return `<div class="space-y-3">
+        <p class="text-xs text-slate-600 leading-relaxed">Mesure en fin de circuit de ${tex(names)} dans la base ${tex('\\{\\ket{0},\\ket{1}\\}')}. Chaque résultat a la probabilité ${tex('p=\\sum|\\alpha_x|^2')} (somme sur les kets compatibles) ; l’état est ensuite projeté ${tex('(\\Pi)')} puis <strong>renormalisé</strong> (piège classique de la fiche). Les matrices, la table d’action et la comparaison portent sur la partie unitaire, avant la mesure.</p>
+        ${cards.join('')}
+      </div>`;
+    }
+
+    /** Outil d'équivalence de deux circuits (symbole ⟷ de la fiche). */
+    function renderComparePanel(u) {
+      const { A, B } = appState.compare;
+      const savedApprox = approxUsed;
+      approxUsed = false;
+      const btn = 'px-2.5 py-1.5 rounded-md text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 disabled:opacity-40 transition-colors';
+      const slot = (key, s) => `
+        <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 space-y-2 min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold text-slate-800">Circuit ${key}${s ? ` · ${s.nQubits} qubit${s.nQubits > 1 ? 's' : ''}, ${s.gates.length} porte${s.gates.length > 1 ? 's' : ''}` : ''}</span>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-action="cmp-set" data-slot="${key}" class="${btn}">Circuit actuel → ${key}</button>
+              <button type="button" data-action="cmp-edit" data-slot="${key}" ${s ? '' : 'disabled'} class="${btn}">Éditer ${key}</button>
+            </div>
+          </div>
+          ${s
+            ? `${renderCircuitSVG({ nQubits: s.nQubits, inputs: s.inputs, gates: s.gates, compact: true })}
+               <div class="text-xs text-slate-700 min-w-0 overflow-x-auto">${tex(`U_{${key}}=${circuitExprLatex(s.gates, s.nQubits)}`)}</div>`
+            : `<p class="text-xs text-slate-500">Vide : construisez un circuit dans l’éditeur, puis cliquez sur « Circuit actuel → ${key} ».</p>`}
+        </div>`;
+      let verdict = '';
+      if (A && B) {
+        const r = compareCircuits(A, B);
+        if (r.kind === 'size') {
+          verdict = `<div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">Les deux circuits n’ont pas le même nombre de qubits : ils ne peuvent pas être équivalents.</div>`;
+        } else if (r.kind === 'exact') {
+          verdict = `<div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900"><strong>A ⟷ B :</strong> même opérateur unitaire, exactement : ${tex('U_A=U_B')}. Les deux circuits agissent de la même façon sur les ${1 << A.nQubits} états de base, donc sur tout état (linéarité).</div>`;
+        } else if (r.kind === 'phase') {
+          verdict = `<div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900"><strong>A ⟷ B à une phase globale près :</strong> ${tex(`U_B=\\lambda\\,U_A,\\ \\lambda=${latexNum(r.lambda, u)}`)}. Une phase globale n’a aucun effet physique, mais les matrices ne sont pas égales au sens strict.</div>`;
+        } else {
+          const k = ketL(r.x, A.nQubits);
+          verdict = `<div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-900 space-y-1 min-w-0 overflow-x-auto"><p><strong>Circuits différents.</strong> Première entrée de base qui diffère : ${tex(k)}.</p>
+            ${tex(`U_A${k}=${latexState(r.colA, A.nQubits, u)}`, true)}
+            ${tex(`U_B${k}=${latexState(r.colB, B.nQubits, u)}`, true)}</div>`;
+        }
+      }
+      const note = approxUsed ? APPROX_NOTE : '';
+      approxUsed = savedApprox || approxUsed;
+      return `
+        <div id="compare-panel" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div>
+            <h2 class="text-sm font-bold text-slate-800">Comparer deux circuits (⟷)</h2>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">Deux circuits sont équivalents s’ils ont la même matrice unitaire. Placez le circuit de l’éditeur en A, construisez l’autre, placez-le en B : l’application compare ${tex('U_A')} et ${tex('U_B')} (exactement, puis à une phase globale près) et montre la première entrée de base qui diffère.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${slot('A', A)}${slot('B', B)}</div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-action="cmp-swap" ${A || B ? '' : 'disabled'} class="${btn}">Échanger A et B</button>
+            <button type="button" data-action="cmp-clear" ${A || B ? '' : 'disabled'} class="${btn}">Vider la comparaison</button>
+          </div>
+          ${verdict}
+          ${note}
+        </div>`;
     }
 
     /**
@@ -1610,24 +2130,26 @@
         .join('');
 
       // Exemples célèbres
-      const exampleOptions = FAMOUS_EXAMPLES.map(
-        (ex) => `<option value="${escapeHtml(ex.id)}">${escapeHtml(ex.label)}</option>`
-      ).join('');
+      const exampleOptions = [...new Set(FAMOUS_EXAMPLES.map((ex) => ex.group))]
+        .map((grp) => `<optgroup label="${escapeHtml(grp)}">${FAMOUS_EXAMPLES.filter((ex) => ex.group === grp)
+          .map((ex) => `<option value="${escapeHtml(ex.id)}">${escapeHtml(ex.label)}${ex.compare ? ' ⟷' : ''}</option>`).join('')}</optgroup>`)
+        .join('');
 
       // Boutons 1 qubit
-      const singleGateBtns = ['H', 'X', 'Y', 'Z', 'S', 'T', 'P']
+      const singleGateBtns = ONE_Q
         .map(
           (type) => `
           <button
             type="button"
             data-action="select-gate-type"
             data-type="${type}"
+            ${type === 'P' ? 'title="Phase(δ) = R(δ) : |x⟩ ↦ e^(jxδ)|x⟩"' : type === 'V' ? 'title="V² = X"' : ''}
             class="px-3 py-2 rounded-lg text-xs font-mono font-bold border transition-all ${
               ed.selectedGateType === type
                 ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
                 : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
             }"
-          >${type === 'P' ? 'P(δ)' : type}</button>
+          >${{ P: 'R(δ)', Vdg: 'V†' }[type] || type}</button>
         `
         )
         .join('');
@@ -1636,7 +2158,7 @@
       const twoGateBtns =
         ed.nQubits >= 2
           ? `
-          <div class="flex flex-wrap items-center gap-2">
+          <div id="palette-2q" class="flex flex-wrap items-center gap-2">
             <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 w-20">2 Qubits</span>
             ${[
               { id: 'CNOT', label: 'CNOT (CX)' },
@@ -1663,11 +2185,60 @@
         `
           : '';
 
+      // Portes contrôlées génériques C-U (et CNOT à contrôle sur |0⟩)
+      const ctrlGateBtns =
+        ed.nQubits >= 2
+          ? `
+          <div id="palette-ctrl" class="flex flex-wrap items-center gap-2">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 w-20">Contrôlées</span>
+            ${Object.entries(CU_PALETTE)
+              .map(([id, d]) => ({ id, label: d.label, title: d.ctrl0 ? 'CNOT à contrôle sur |0⟩ (rond vide)' : `C-${U_TXT[d.u]} : applique ${U_TXT[d.u]} à la cible si le contrôle vaut |1⟩` }))
+              .map((g) => `
+                <button
+                  type="button"
+                  data-action="select-gate-type"
+                  data-type="${g.id}"
+                  ${g.title ? `title="${g.title}"` : ''}
+                  class="px-3 py-2 rounded-lg text-xs font-semibold border transition-all ${
+                    ed.selectedGateType === g.id
+                      ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+                      : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                  }"
+                >${g.label}</button>`)
+              .join('')}
+          </div>
+        `
+          : '';
+
+      // Oracle et mesure
+      const otherGateBtns = `
+          <div id="palette-other" class="flex flex-wrap items-center gap-2">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 w-20">Autres</span>
+            ${[
+              ...(ed.nQubits >= 2 ? [{ id: 'UF', label: 'U_f (oracle)', title: 'Oracle : |x, y⟩ ↦ |x, y ⊕ f(x)⟩' }] : []),
+              { id: 'MEAS', label: 'M (mesure)', title: 'Mesure finale dans la base {|0⟩, |1⟩}' },
+            ]
+              .map((g) => `
+                <button
+                  type="button"
+                  data-action="select-gate-type"
+                  data-type="${g.id}"
+                  ${g.title ? `title="${g.title}"` : ''}
+                  class="px-3 py-2 rounded-lg text-xs font-semibold border transition-all ${
+                    ed.selectedGateType === g.id
+                      ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+                      : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                  }"
+                >${g.label}</button>`)
+              .join('')}
+          </div>
+        `;
+
       // Boutons 3 qubits
       const threeGateBtns =
         ed.nQubits === 3
           ? `
-          <div class="flex flex-wrap items-center gap-2">
+          <div id="palette-3q" class="flex flex-wrap items-center gap-2">
             <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 w-20">3 Qubits</span>
             ${[
               { id: 'TOFFOLI', label: 'Toffoli (CCNOT)' },
@@ -1698,7 +2269,7 @@
       // Contrôles de configuration selon la porte sélectionnée
       let configControls = '';
 
-      if (['H', 'X', 'Y', 'Z', 'S', 'T', 'P', 'TOFFOLI'].includes(ed.selectedGateType)) {
+      if ([...ONE_Q, 'TOFFOLI', 'MEAS'].includes(ed.selectedGateType)) {
         configControls += `
           <div class="flex items-center gap-2">
             <span class="text-xs font-semibold text-slate-600">
@@ -1720,10 +2291,12 @@
         `;
       }
 
-      if (ed.selectedGateType === 'CNOT') {
+      const isCU = !!CU_PALETTE[ed.selectedGateType];
+      if (ed.selectedGateType === 'CNOT' || isCU || ed.selectedGateType === 'UF') {
+        const isUF = ed.selectedGateType === 'UF';
         configControls += `
           <div class="flex items-center gap-2">
-            <span class="text-xs font-semibold text-slate-600">Contrôle (●) :</span>
+            <span class="text-xs font-semibold text-slate-600">${isUF ? 'x (entrée) :' : isCU ? 'Contrôle :' : 'Contrôle (●) :'}</span>
             ${Array.from({ length: ed.nQubits }, (_, q) => `
               <button
                 type="button"
@@ -1738,7 +2311,7 @@
             `).join('')}
           </div>
           <div class="flex items-center gap-2">
-            <span class="text-xs font-semibold text-slate-600">Cible (⊕) :</span>
+            <span class="text-xs font-semibold text-slate-600">${isUF ? 'y (sortie) :' : isCU ? 'Cible :' : 'Cible (⊕) :'}</span>
             ${Array.from({ length: ed.nQubits }, (_, q) => `
               <button
                 type="button"
@@ -1751,6 +2324,40 @@
                     : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-100'
                 }"
               >q${SUBSCRIPTS[q]}</button>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      if (isCU) {
+        const forced = !!CU_PALETTE[ed.selectedGateType].ctrl0;
+        const on = forced || ed.paramCtrl0;
+        configControls += `
+          <button
+            type="button"
+            data-action="toggle-ctrl0"
+            ${forced ? 'disabled' : ''}
+            aria-pressed="${on}"
+            title="Contrôle sur |0⟩ : on agit sur la cible si le contrôle vaut |0⟩ (rond vide)"
+            class="px-3 py-1.5 rounded-md text-xs font-semibold border disabled:opacity-40 ${on ? 'bg-slate-800 text-white border-slate-700' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-100'}"
+          >${on ? '◦ Contrôle sur |0⟩' : '● Contrôle sur |1⟩'}</button>
+        `;
+      }
+
+      if (ed.selectedGateType === 'UF') {
+        configControls += `
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-semibold text-slate-600">f :</span>
+            ${Object.entries(ORACLE_F).map(([k, f]) => `
+              <button
+                type="button"
+                data-action="set-param-f"
+                data-f="${k}"
+                title="${escapeHtml(f.txt)}"
+                class="px-2.5 py-1.5 rounded-md text-xs font-mono font-semibold ${
+                  ed.paramF === k ? 'bg-purple-600 text-white' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-100'
+                }"
+              >${{ '0': 'f = 0', '1': 'f = 1', id: 'f = x', not: 'f = x̄' }[k]}</button>
             `).join('')}
           </div>
         `;
@@ -1853,6 +2460,10 @@
         tabContent = renderProbabilityBars(finalState, ed.nQubits, imagUnit);
       } else if (ed.resultTab === 'steps') {
         tabContent = renderStepsPanel(ed.inputs, steps, ed.gates, ed.nQubits, imagUnit);
+      } else if (ed.resultTab === 'matrices') {
+        tabContent = renderMatricesPanel(ed.gates, ed.nQubits, imagUnit);
+      } else if (ed.resultTab === 'meas') {
+        tabContent = renderMeasurementPanel(finalState, ed.nQubits, ed.measured, imagUnit);
       } else if (ed.resultTab === 'table') {
         tabContent = `
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -1869,6 +2480,10 @@
               `;
             }).join('')}
           </div>
+          <div class="mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200/70 space-y-1 min-w-0 max-w-full overflow-hidden">
+            <p class="text-xs font-semibold text-slate-600">Matrice du circuit : la colonne ${tex('\\ket{x}')} est l’image de ${tex('\\ket{x}')}</p>
+            ${tex(`U=${latexMatrix(unitary, imagUnit)}`, true)}
+          </div>
         `;
       }
 
@@ -1879,7 +2494,7 @@
           <!-- Barre d'outils supérieure -->
           <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-4">
             <div class="flex flex-wrap items-center gap-3">
-              <div class="flex items-center gap-1.5">
+              <div id="qubit-count" class="flex items-center gap-1.5">
                 <span class="text-xs font-semibold text-slate-600 mr-1">Qubits :</span>
                 ${qubitBtns}
               </div>
@@ -1899,7 +2514,7 @@
               </div>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2">
+            <div id="edit-actions" class="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 data-action="reset-inputs"
@@ -1942,6 +2557,8 @@
               inputs: ed.inputs,
               gates: ed.gates,
               editable: true,
+              measured: ed.measured,
+              svgId: 'circuit-svg',
             })}
           </div>
 
@@ -1960,12 +2577,14 @@
             </div>
 
             <div class="space-y-3">
-              <div class="flex flex-wrap items-center gap-2">
+              <div id="palette-1q" class="flex flex-wrap items-center gap-2">
                 <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 w-20">1 Qubit</span>
                 ${singleGateBtns}
               </div>
               ${twoGateBtns}
+              ${ctrlGateBtns}
               ${threeGateBtns}
+              ${otherGateBtns}
             </div>
 
             ${selectedGateObj && !editingGate ? `
@@ -1984,7 +2603,7 @@
               </p>` : ''}
 
             <!-- Configuration rapide -->
-            <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center gap-4 bg-slate-50/70 p-3.5 rounded-xl">
+            <div id="palette-config" class="pt-3 border-t border-slate-100 flex flex-wrap items-center gap-4 bg-slate-50/70 p-3.5 rounded-xl">
               ${configControls}
               <button
                 type="button"
@@ -2009,7 +2628,7 @@
                   <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-5">
                     <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
                       <div>
-                        <p class="text-xs font-semibold text-slate-400">État final ${tex('\\ket{\\psi_{\\text{out}}}', false, '|ψ_out⟩')}</p>
+                        <p class="text-xs font-semibold text-slate-400">État final${ed.measured.some(Boolean) ? ' (avant mesure)' : ''} ${tex('\\ket{\\psi_{\\text{out}}}', false, '|ψ_out⟩')}</p>
                         <p class="text-xl sm:text-2xl font-bold text-slate-900 mt-1 max-w-full min-w-0 overflow-x-auto">
                           ${finalTex}
                         </p>
@@ -2023,11 +2642,13 @@
                     </div>
 
                     <!-- Sous-onglets -->
-                    <div class="flex flex-wrap items-center gap-2 border-b border-slate-100 pb-3">
+                    <div id="result-tabs" class="flex flex-wrap items-center gap-2 border-b border-slate-100 pb-3">
                       ${[
                         { id: 'probs', label: 'Probabilités de mesure', icon: ICONS.layers },
                         { id: 'steps', label: `Détail étape par étape (${ed.gates.length})`, icon: ICONS.arrowRight },
                         { id: 'table', label: 'Table d’action (Base)', icon: ICONS.grid },
+                        { id: 'matrices', label: 'Matrices par colonne', icon: ICONS.grid },
+                        { id: 'meas', label: `Mesure${ed.measured.some(Boolean) ? ` (${ed.measured.filter(Boolean).length})` : ''}`, icon: ICONS.eye },
                       ]
                         .map(
                           (tab) => `
@@ -2053,42 +2674,91 @@
                     ${approxNote}
                   </div>
                 </div>
+
+          ${renderComparePanel(imagUnit)}
         </div>
       `;
+    }
+
+    /** Indices des exercices « préparer un état ». */
+    function renderPrepHint(ex, level, u) {
+      const q = (i) => `q${SUBSCRIPTS[i]}`;
+      let html = `<div class="p-4 rounded-xl bg-amber-50/80 border border-amber-200 text-xs text-amber-900 space-y-2.5 leading-relaxed">
+        <p><strong>Indice 1 — méthode de la fiche (§20).</strong></p>
+        <p>1. Repérer un qubit « source » en superposition : on lui applique ${tex('H')}, précédé de ${tex('X')} si le signe relatif est ${tex('-')} (car ${tex('HX\\ket{0}=\\ket{-}')}).</p>
+        <p>2. Les qubits égaux à la source dans chaque terme : ${tex('\\mathrm{CNOT}')} depuis la source.</p>
+        <p>3. Les qubits opposés à la source : ajouter un ${tex('X')} (après les CNOT).</p>
+        <p>4. Toujours vérifier par le calcul, en partant de ${tex(`\\ket{${'0'.repeat(ex.nQubits)}}`)}.</p>`;
+      if (level < 2) {
+        html += `<button type="button" data-action="next-hint" class="px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 border border-amber-300 font-semibold">Indice suivant : la source et le signe</button>`;
+      } else {
+        const others = Array.from({ length: ex.nQubits }, (_, i) => i).filter((i) => i !== ex.src);
+        const eq = others.filter((i) => !ex.opp[i]).map(q), op = others.filter((i) => ex.opp[i]).map(q);
+        html += `<p><strong>Indice 2.</strong> On peut prendre ${q(ex.src)} comme source. Le signe relatif est ${ex.minus ? '« − » : on commence donc par X puis H' : '« + » : on commence directement par H'} sur ${q(ex.src)}.
+          ${eq.length ? `Égaux à la source : ${eq.join(', ')}.` : ''} ${op.length ? `Opposés à la source : ${op.join(', ')}.` : 'Aucun qubit opposé.'}</p>`;
+      }
+      return html + '</div>';
+    }
+
+    /** Indices des exercices « opérateur de chaque colonne ». */
+    function renderOpsHint(ex, level, u) {
+      let html = `<div class="p-4 rounded-xl bg-amber-50/80 border border-amber-200 text-xs text-amber-900 space-y-2.5 leading-relaxed">
+        <p><strong>Indice 1 — règles de lecture (§17).</strong> Découpez le circuit en colonnes. Dans une colonne, une porte à un qubit s’écrit en produit tensoriel avec ${tex('I')} sur les fils vides, le fil du haut à gauche (${tex('A\\otimes B\\neq B\\otimes A')}). Une porte à plusieurs qubits garde son nom (sens du CNOT : du point noir vers ${tex('\\oplus')}).</p>
+        <p>L’opérateur total s’écrit dans l’ordre inverse du temps : ${tex('U=M_k\\cdots M_2M_1')} (colonne finale à gauche).</p>`;
+      if (level < 2) {
+        html += `<button type="button" data-action="next-hint" class="px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 border border-amber-300 font-semibold">Indice suivant : la première colonne</button>`;
+      } else {
+        html += `<p><strong>Indice 2.</strong> La première colonne donne ${tex(`M_1=${columnOperatorLatex(ex.gates[0], ex.nQubits)}`)} : c’est le facteur le plus à droite de ${tex('U')}.</p>`;
+      }
+      return html + '</div>';
     }
 
     function renderTrainingMode() {
       const tr = appState.training;
       const ex = tr.exercise;
       const imagUnit = appState.imagUnit;
+      const kind = ex.kind || 'state';
+      const n = ex.nQubits;
 
       const hintStepIndex = Math.max(1, Math.floor(ex.gates.length / 2));
-      const trainingClassical = detectClassicalGate(ex.gates, ex.nQubits);
+      const trainingClassical = kind === 'state' ? detectClassicalGate(ex.gates, ex.nQubits) : null;
 
-      const difficultyCards = [
-        {
-          id: 'facile',
-          title: 'Facile',
-          desc: '2 qubits · 2–3 portes (X, Z, H, CNOT, SWAP) · Amplitudes réelles',
+      const typeBtns = [
+        { id: 'state', label: 'Calculer l’état final' },
+        { id: 'prep', label: 'Préparer un état (§20)' },
+        { id: 'ops', label: 'Opérateurs des colonnes (§17)' },
+      ].map((t) => `
+        <button type="button" data-action="set-extype" data-type="${t.id}" aria-pressed="${tr.exType === t.id}"
+          class="px-3 py-2 rounded-lg text-xs font-semibold border transition-all ${
+            tr.exType === t.id ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
+          }">${t.label}</button>`).join('');
+
+      const levelDesc = {
+        state: {
+          facile: '2 qubits · 2–3 portes (X, Z, H, CNOT, SWAP) · Amplitudes réelles',
+          normal: '2 qubits · 3–5 portes (+ Y, S, CZ, CH, CY, CS, CS†, CNOT ◦) · Superposition & déphasages',
+          difficile: '2–3 qubits · 5–7 portes (+ T, C-Phase, CT, CT†, Toffoli) · Interférences',
         },
-        {
-          id: 'normal',
-          title: 'Normal',
-          desc: '2 qubits · 3–5 portes (+ Y, S, CZ) · Superposition & déphasages',
+        prep: {
+          facile: '2 qubits · source q₁ · signe +',
+          normal: '2–3 qubits · source quelconque · signe ±',
+          difficile: '3 qubits (type GHZ) · source quelconque · signe ±',
         },
-        {
-          id: 'difficile',
-          title: 'Difficile',
-          desc: '2–3 qubits · 5–7 portes (+ T, C-Phase, Toffoli) · Interférences',
+        ops: {
+          facile: '2 qubits · 2–3 colonnes (H, X, Z, CNOT)',
+          normal: '2 qubits · 3 colonnes (+ Y, S, CZ, SWAP, CH)',
+          difficile: '2–3 qubits · 3–4 colonnes (+ T, CS, CNOT ◦, Toffoli)',
         },
-      ]
-        .map((lvl) => {
-          const active = tr.difficulty === lvl.id;
+      }[kind];
+
+      const difficultyCards = ['facile', 'normal', 'difficile']
+        .map((id) => {
+          const active = tr.difficulty === id;
           return `
             <button
               type="button"
               data-action="set-difficulty"
-              data-difficulty="${lvl.id}"
+              data-difficulty="${id}"
               class="text-left p-4 rounded-2xl border transition-all ${
                 active
                   ? 'bg-white border-indigo-500 ring-2 ring-indigo-500/20 shadow-sm'
@@ -2096,31 +2766,111 @@
               }"
             >
               <div class="flex items-center justify-between">
-                <span class="text-sm font-bold text-slate-900">${lvl.title}</span>
+                <span class="text-sm font-bold text-slate-900">${{ facile: 'Facile', normal: 'Normal', difficile: 'Difficile' }[id]}</span>
                 ${
                   active
                     ? '<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700">Actif</span>'
                     : ''
                 }
               </div>
-              <p class="text-xs text-slate-500 mt-1 leading-relaxed">${lvl.desc}</p>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">${levelDesc[id]}</p>
             </button>
           `;
         })
         .join('');
 
       approxUsed = false;
-      const hintHtml = tr.hintLevel && !tr.showSolution ? renderHint(ex, tr.hintLevel, hintStepIndex, imagUnit) : '';
-      const solFinal = tr.showSolution ? TS(ex.finalState, ex.nQubits, imagUnit) : '';
-      const solSteps = tr.showSolution ? renderStepsPanel(ex.inputs, ex.steps, ex.gates, ex.nQubits, imagUnit) : '';
-      const solProbs = tr.showSolution ? renderProbabilityBars(ex.finalState, ex.nQubits, imagUnit) : '';
+      let hintHtml = '';
+      if (tr.hintLevel && !tr.showSolution) {
+        hintHtml = kind === 'prep' ? renderPrepHint(ex, tr.hintLevel, imagUnit)
+          : kind === 'ops' ? renderOpsHint(ex, tr.hintLevel, imagUnit)
+          : renderHint(ex, tr.hintLevel, hintStepIndex, imagUnit);
+      }
+
+      // Énoncé selon le type d'exercice
+      const title = {
+        state: `Calculez l'état final ${tex('\\ket{\\psi_{\\text{out}}}', false, '|ψ_out⟩')} de ce circuit`,
+        prep: 'Quel circuit prépare cet état à partir de |0…0⟩ ?',
+        ops: 'Lisez le circuit : opérateur de chaque colonne, puis opérateur total',
+      }[kind];
+      const subtitle = {
+        state: `État d'entrée : <span class="font-mono font-bold text-indigo-700">|${escapeHtml(ex.inputs.join(''))}⟩</span>`,
+        prep: `Méthode de la fiche (§20) · entrée ${tex(`\\ket{${'0'.repeat(n)}}`)}`,
+        ops: `Écrivez ${tex('M_1,\\dots,M_k')} puis ${tex('U')} (ordre inverse) · ${n} qubits`,
+      }[kind];
+      const body = kind === 'prep'
+        ? `<div class="p-4 rounded-xl bg-indigo-50 border border-slate-200 text-center min-w-0 overflow-x-auto">
+             <p class="text-xs font-semibold text-indigo-700">État cible</p>
+             <div class="text-xl sm:text-2xl text-slate-900 mt-1">${tex(`\\ket{\\psi}=${latexState(ex.finalState, n, imagUnit)}`, false)}</div>
+           </div>`
+        : renderCircuitSVG({
+            nQubits: n,
+            inputs: ex.inputs,
+            gates: ex.gates,
+            editable: false,
+            activeStep: kind === 'state' && tr.hintLevel === 2 && !tr.showSolution ? hintStepIndex : null,
+          });
+
+      // Solution détaillée
+      let solutionHtml = '';
+      if (tr.showSolution) {
+        if (kind === 'state') {
+          solutionHtml = `
+            ${renderClassicalGateBanner(trainingClassical, n, imagUnit)}
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-5">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-emerald-600">Solution exacte</p>
+                <p class="text-xl sm:text-2xl font-mono font-bold text-slate-900 mt-1 max-w-full min-w-0 overflow-x-auto">${TS(ex.finalState, n, imagUnit)}</p>
+              </div>
+              <div class="space-y-2">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Correction étape par étape</h3>
+                ${renderStepsPanel(ex.inputs, ex.steps, ex.gates, n, imagUnit)}
+              </div>
+              <div class="pt-2 border-t border-slate-100">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Probabilités de mesure</h3>
+                ${renderProbabilityBars(ex.finalState, n, imagUnit)}
+              </div>
+            </div>`;
+        } else if (kind === 'prep') {
+          const q = (i) => `q${SUBSCRIPTS[i]}`;
+          const others = Array.from({ length: n }, (_, i) => i).filter((i) => i !== ex.src);
+          solutionHtml = `
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+              <p class="text-xs font-semibold uppercase tracking-wider text-emerald-600">Solution : méthode appliquée</p>
+              <ul class="text-xs text-slate-700 space-y-1 leading-relaxed">
+                <li>• Source : ${q(ex.src)} (en superposition dans l’état cible).</li>
+                <li>• Signe relatif ${ex.minus ? '− : X puis H sur la source, car HX|0⟩ = |−⟩' : '+ : H seul sur la source, car H|0⟩ = |+⟩'}.</li>
+                <li>• CNOT depuis ${q(ex.src)} vers ${others.map(q).join(' et ')} (ils recopient la source).</li>
+                <li>• ${others.some((i) => ex.opp[i]) ? `X sur ${others.filter((i) => ex.opp[i]).map(q).join(' et ')} (opposés à la source).` : 'Aucun X final : tous les qubits sont égaux à la source.'}</li>
+              </ul>
+              ${renderCircuitSVG({ nQubits: n, inputs: ex.inputs, gates: ex.gates, compact: true })}
+              <div class="space-y-2">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Vérification par le calcul</h3>
+                ${renderStepsPanel(ex.inputs, ex.steps, ex.gates, n, imagUnit)}
+              </div>
+            </div>`;
+        } else {
+          solutionHtml = `
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+              <p class="text-xs font-semibold uppercase tracking-wider text-emerald-600">Solution : lecture colonne par colonne</p>
+              ${tex(`\\begin{aligned}${ex.gates.map((g, k) => `M_{${k + 1}}&=${columnOperatorLatex(g, n)}`).join('\\\\')}\\\\ U&=${ex.gates.map((_, k) => `M_{${ex.gates.length - k}}`).join('')}=${circuitExprLatex(ex.gates, n)}\\end{aligned}`, true)}
+              <div class="space-y-2">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Matrices (par blocs) et opérateur total</h3>
+                ${renderMatricesPanel(ex.gates, n, imagUnit)}
+              </div>
+            </div>`;
+        }
+      }
 
       // Boutons du QCM
+      const answered = tr.selectedOptionIdx !== null || tr.solutionSeen;
       const qcmOptions = ex.options
         .map((opt, idx) => {
-          const label = TS(opt.state, ex.nQubits, imagUnit);
-          // Fermé après une réponse OU après consultation de la solution (la bonne réponse est alors montrée)
-          const answered = tr.selectedOptionIdx !== null || tr.solutionSeen;
+          const label = kind === 'prep'
+            ? renderCircuitSVG({ nQubits: n, inputs: ex.inputs, gates: opt.gates, compact: true })
+            : kind === 'ops'
+              ? tex(`U=${opt.expr}`)
+              : TS(opt.state, n, imagUnit);
           const isSelected = tr.selectedOptionIdx === idx;
           let cls =
             'bg-slate-50 border-slate-200 text-slate-800 hover:border-indigo-300 hover:bg-indigo-50/40';
@@ -2138,10 +2888,11 @@
               type="button"
               data-action="select-qcm"
               data-idx="${idx}"
+              aria-label="Choix ${idx + 1}"
               ${answered ? 'disabled aria-disabled="true"' : ''}
-              class="qcm-opt flex items-center justify-between gap-2 p-3.5 rounded-xl border text-left text-sm font-semibold transition-all ${cls}"
+              class="qcm-opt flex items-center justify-between gap-2 p-3.5 rounded-xl border text-left text-sm font-semibold transition-all min-w-0 ${cls}"
             >
-              <span class="qcm-label flex items-center min-w-0 max-w-full overflow-x-auto" style="min-height:2.25rem;padding:2px 0">${label}</span>
+              <span class="qcm-label flex items-center min-w-0 max-w-full overflow-x-auto${kind === 'prep' ? ' flex-1' : ''}" style="min-height:2.25rem;padding:2px 0">${label}</span>
               ${answered && opt.isCorrect ? ICONS.check : ''}
               ${answered && isSelected && !opt.isCorrect ? ICONS.xCircle : ''}
             </button>
@@ -2149,56 +2900,53 @@
         })
         .join('');
       const approxNote = approxUsed ? APPROX_NOTE : '';
+      // Pour « préparer un état », ouvrir le circuit dans l'éditeur révélerait la réponse : seulement après coup
+      const canOpen = kind !== 'prep' || answered;
 
       return `
         <div class="space-y-6">
+          <!-- Type d'exercice -->
+          <div id="exercise-types" class="flex flex-wrap items-center gap-2">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mr-1">Exercice</span>
+            ${typeBtns}
+          </div>
+
           <!-- Sélecteur de niveau -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div id="difficulty-cards" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             ${difficultyCards}
           </div>
 
-          <!-- Énoncé & Circuit généré -->
+          <!-- Énoncé -->
           <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 class="text-base font-bold text-slate-900">
-                  Calculez l'état final ${tex('\\ket{\\psi_{\\text{out}}}', false, '|ψ_out⟩')} de ce circuit
-                </h2>
-                <p class="text-xs text-slate-500 mt-0.5">
-                  État d'entrée :
-                  <span class="font-mono font-bold text-indigo-700">|${escapeHtml(ex.inputs.join(''))}⟩</span>
-                </p>
+                <h2 class="text-base font-bold text-slate-900">${title}</h2>
+                <p class="text-xs text-slate-500 mt-0.5">${subtitle}</p>
               </div>
-              <div class="flex flex-wrap items-center gap-2">
-                <button
+              <div id="training-actions" class="flex flex-wrap items-center gap-2">
+                ${canOpen ? `<button
                   type="button"
                   data-action="open-in-editor"
                   class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition-colors"
                 >
                   ${ICONS.sliders}
-                  <span>Ouvrir dans l'éditeur</span>
-                </button>
+                  <span>${kind === 'prep' ? 'Ouvrir la solution dans l’éditeur' : 'Ouvrir dans l’éditeur'}</span>
+                </button>` : ''}
                 <button
                   type="button"
                   data-action="new-exercise"
                   class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition-colors"
                 >
                   ${ICONS.refresh}
-                  <span>Nouveau circuit</span>
+                  <span>Nouvel exercice</span>
                 </button>
               </div>
             </div>
 
-            ${renderCircuitSVG({
-              nQubits: ex.nQubits,
-              inputs: ex.inputs,
-              gates: ex.gates,
-              editable: false,
-              activeStep: tr.hintLevel === 2 && !tr.showSolution ? hintStepIndex : null,
-            })}
+            ${body}
 
             <!-- Boutons d'aide et de révélation -->
-            <div class="flex flex-wrap items-center gap-2 pt-2">
+            <div id="training-help" class="flex flex-wrap items-center gap-2 pt-2">
               <button
                 type="button"
                 data-action="toggle-hint"
@@ -2220,15 +2968,15 @@
             <!-- Indice -->
             ${hintHtml}
 
-            <!-- QCM interactif optionnel -->
-            <div class="pt-3 border-t border-slate-100 space-y-2.5">
-              <p class="text-xs font-semibold text-slate-600">Vérifiez votre calcul (QCM optionnel) :</p>
+            <!-- QCM -->
+            <div id="qcm-block" class="pt-3 border-t border-slate-100 space-y-2.5">
+              <p class="text-xs font-semibold text-slate-600">${kind === 'state' ? 'Vérifiez votre calcul (QCM optionnel) :' : 'Choisissez la bonne réponse :'}</p>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 ${qcmOptions}
               </div>
               ${
                 tr.solutionSeen && tr.selectedOptionIdx === null
-                  ? '<p class="text-[11px] text-slate-500">QCM fermé : la solution a été consultée. La bonne réponse est surlignée. Lancez un nouveau circuit pour vous tester.</p>'
+                  ? '<p class="text-[11px] text-slate-500">QCM fermé : la solution a été consultée. La bonne réponse est surlignée. Lancez un nouvel exercice pour vous tester.</p>'
                   : ''
               }
               ${approxNote}
@@ -2236,34 +2984,218 @@
           </div>
 
           <!-- Solution complète -->
-          ${
-            tr.showSolution
-              ? `
-                <div class="space-y-4">
-                  ${renderClassicalGateBanner(trainingClassical, ex.nQubits, imagUnit)}
+          ${tr.showSolution ? `<div class="space-y-4">${solutionHtml}</div>` : ''}
+        </div>
+      `;
+    }
 
-                  <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-5">
-                    <div>
-                      <p class="text-xs font-semibold uppercase tracking-wider text-emerald-600">Solution exacte</p>
-                      <p class="text-xl sm:text-2xl font-mono font-bold text-slate-900 mt-1 max-w-full min-w-0 overflow-x-auto">
-                        ${solFinal}
-                      </p>
-                    </div>
+    /* =========================================================================
+     * 9bis. ONGLET « RAPPEL DE COURS » (fiche §17 à §21, reformulée)
+     * ========================================================================= */
 
-                    <div class="space-y-2">
-                      <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Correction étape par étape</h3>
-                      ${solSteps}
-                    </div>
+    const COURSE_SECTIONS = [
+      { id: 'lire', title: 'Lire un circuit et ses symboles', ref: '§17' },
+      { id: 'un-qubit', title: 'Portes à un qubit', ref: '§18' },
+      { id: 'multi', title: 'Portes à plusieurs qubits', ref: '§19' },
+      { id: 'equiv', title: 'Équivalence de circuits : trois outils', ref: '§19' },
+      { id: 'prep', title: 'Préparer un état : Bell, GHZ', ref: '§20' },
+      { id: 'suivi', title: 'Suivre l’état, rétroaction, Deutsch, non-clonage', ref: '§21' },
+      { id: 'pieges', title: 'Pièges classiques', ref: '§21' },
+    ];
 
-                    <div class="pt-2 border-t border-slate-100">
-                      <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Probabilités de mesure</h3>
-                      ${solProbs}
-                    </div>
-                  </div>
-                </div>
-              `
-              : ''
-          }
+    function renderCourseMode() {
+      const u = appState.imagUnit;
+      const open = appState.courseOpen;
+      const T = (l) => tex(l);
+      const D = (l) => tex(l, true);
+      const ex = (id, txt = 'Charger dans l’éditeur') => {
+        const e = FAMOUS_EXAMPLES.find((x) => x.id === id);
+        if (!e) return '';
+        return `<span class="inline-flex flex-wrap gap-1.5">
+          <button type="button" data-action="load-example" data-ex="${id}" class="course-btn">${ICONS.play}<span>${txt}</span></button>
+          ${e.compare ? `<button type="button" data-action="load-example" data-ex="${id}" data-scroll="compare" class="course-btn">⟷ <span>Comparer A et B</span></button>` : ''}
+        </span>`;
+      };
+      const exBox = (title, inner, id) => `<div class="course-ex">
+          <div class="flex flex-wrap items-center justify-between gap-2"><p class="font-semibold text-slate-800">${title}</p>${id ? ex(id) : ''}</div>
+          ${inner}
+        </div>`;
+      const resume = (txt) => `<p class="course-resume">✎ Résumé : ${txt}</p>`;
+      const mini = (n, gates, inputs) => `<div class="course-mini">${renderCircuitSVG({ nQubits: n, inputs: inputs || Array.from({ length: n }, () => '0'), gates, compact: true })}</div>`;
+      const sym = (title, n, gates, txt) => `<div class="course-sym">${mini(n, gates)}<p class="font-semibold text-slate-800">${title}</p><p>${txt}</p></div>`;
+      const M = (gates, n) => latexMatrix(computeCircuitUnitary(gates, n), u);
+
+      const body = {
+        lire: `
+          <ul class="course-list">
+            <li>Chaque fil horizontal est un qubit ; l’entrée est à gauche, la sortie à droite, et le temps s’écoule de gauche à droite.</li>
+            <li>Fil du haut = qubit 1 = chiffre de gauche dans ${T('\\ket{ab\\ldots}')}.</li>
+            <li>Deux portes successives sur un fil, ${T('A')} puis ${T('B')}, donnent la matrice ${T('BA')} (ordre inversé).</li>
+            <li>Deux portes dans la même colonne sur des fils différents agissent ensemble : ${T('A\\otimes B')}, fil du haut à gauche. Un fil vide subit ${T('I')}.</li>
+            <li>Un trait vertical relie les éléments d’une même porte. S’il traverse un fil sans y porter de symbole, ce qubit n’est pas touché.</li>
+            <li>Une coupe ${T('\\ket{\\psi_k}')} (pointillé vertical) désigne l’état complet du système à cet instant.</li>
+            <li>Le symbole ${T('\\longleftrightarrow')} entre deux circuits signifie : même opérateur unitaire (outil « Comparer » de l’éditeur).</li>
+          </ul>
+          <p class="course-h">Symboles</p>
+          <div class="course-grid">
+            ${sym('Porte à un qubit', 1, [{ type: 'H', target: 0 }], `L’état du fil devient ${T('U\\ket{\\psi}')} (${T('X,Y,Z,H,R(\\delta),V,V^{\\dagger}')}…).`)}
+            ${sym('Phase(δ) seule', 1, [{ type: 'P', target: 0, angle: Math.PI / 4 }], `C’est ${T('R(\\delta)')} : ${T(`\\ket{x}\\mapsto e^{${u}x\\delta}\\ket{x}`)}. Sur un seul fil, ce n’est pas un contrôle (la fiche la dessine comme un point marqué δ).`)}
+            ${sym('Porte contrôlée C-U', 2, [{ type: 'CU', u: 'H', control: 0, target: 1 }], `• = contrôle, boîte = cible : on applique ${T('U')} si le contrôle vaut ${T('\\ket{1}')}, sinon rien.`)}
+            ${sym('CNOT (C-X)', 2, [{ type: 'CNOT', control: 0, target: 1 }], `${T('\\oplus')} = cible : ${T('\\ket{a,b}\\mapsto\\ket{a,\\,b\\oplus a}')}. Si • est en bas et ⊕ en haut, c’est ${T('\\mathrm{CNOT}_{2\\to1}')}.`)}
+            ${sym('Contrôle sur |0⟩', 2, [{ type: 'CU', u: 'X', ctrl0: true, control: 0, target: 1 }], `Rond vide ◦ : on agit sur la cible si le contrôle vaut ${T('\\ket{0}')}.`)}
+            ${sym('CZ et C-Phase(δ)', 2, [{ type: 'CZ', q1: 0, q2: 1 }], `Deux points reliés : ${T('\\ket{ab}\\mapsto(-1)^{ab}\\ket{ab}')}, symétrique. C-Phase(δ) : ${T(`e^{${u}ab\\delta}`)} ; δ = π donne CZ.`)}
+            ${sym('SWAP', 2, [{ type: 'SWAP', q1: 0, q2: 1 }], `${T('\\ket{a,b}\\mapsto\\ket{b,a}')} ; parfois dessiné comme deux fils qui se croisent.`)}
+            ${sym('Toffoli (CCNOT)', 3, [{ type: 'TOFFOLI', c1: 0, c2: 1, target: 2 }], `${T('\\ket{a,b,c}\\mapsto\\ket{a,b,\\,c\\oplus ab}')} : cible inversée ssi ${T('a=b=1')}.`)}
+            ${sym('Porte entre fils non voisins', 3, [{ type: 'CZ', q1: 0, q2: 2 }], 'Ici CZ entre les qubits 1 et 3 : le trait traverse le fil 2 sans symbole, le qubit 2 n’est pas touché.')}
+            ${sym('Oracle U_f (boîte multi-fils)', 2, [{ type: 'UF', f: 'id', x: 0, y: 1 }], `${T('U_f\\ket{x,y}=\\ket{x,\\,y\\oplus f(x)}')}, porte globale sur plusieurs fils.`)}
+          </div>
+          <div class="course-sym">
+            <div class="course-mini">${renderCircuitSVG({ nQubits: 1, inputs: ['+'], gates: [{ type: 'H', target: 0 }], compact: true, measured: [true] })}</div>
+            <p class="font-semibold text-slate-800">Mesure (notée M)</p>
+            <p>Mesure dans la base ${T('\\{\\ket{0},\\ket{1}\\}')} ; le résultat est un bit classique, dessiné par un double trait. Probabilité d’un résultat : somme des ${T('|\\alpha_x|^2')} compatibles ; l’état est ensuite projeté puis renormalisé. Dans l’éditeur : bouton « M (mesure) » et onglet « Mesure ».</p>
+          </div>
+          <p class="course-h">Méthode : traduire un circuit en calcul</p>
+          <ol class="course-list">
+            <li>Découper le circuit en colonnes (instants successifs).</li>
+            <li>Écrire l’opérateur de chaque colonne : produit tensoriel des portes à un qubit (avec ${T('I')} sur les fils vides) ou porte contrôlée.</li>
+            <li>Appliquer les colonnes une par une à l’état (le plus sûr), ou écrire l’opérateur total, colonne finale à gauche : ${T('U=M_k\\cdots M_1')}. Onglet « Matrices par colonne » de l’éditeur.</li>
+          </ol>
+          ${exBox('Exemple calculé : H₁, puis CNOT₁→₂, puis Z₂ à partir de |00⟩', `
+            ${D('U=(I\\otimes Z)\\,\\mathrm{CNOT}_{1\\to2}\\,(H\\otimes I)')}
+            ${D('\\ket{\\psi_1}=\\frac{1}{\\sqrt{2}}(\\ket{00}+\\ket{10}),\\quad \\ket{\\psi_2}=\\frac{1}{\\sqrt{2}}(\\ket{00}+\\ket{11}),\\quad \\ket{\\psi_3}=\\frac{1}{\\sqrt{2}}(\\ket{00}-\\ket{11})=\\ket{\\beta_{10}}')}`, 'lecture-beta10')}`,
+
+        'un-qubit': `
+          <p class="course-h">Formules compactes (${T('x\\in\\{0,1\\}')}, ${T('\\delta\\in\\mathbb{R}')})</p>
+          ${D(`X\\ket{x}=\\ket{\\bar{x}},\\quad Z\\ket{x}=(-1)^{x}\\ket{x},\\quad Y\\ket{x}=${u}(-1)^{x}\\ket{\\bar{x}},\\quad H\\ket{x}=\\frac{(-1)^{x}\\ket{x}+\\ket{\\bar{x}}}{\\sqrt{2}}`)}
+          ${D(`R(\\delta)=\\begin{pmatrix}1&0\\\\0&e^{${u}\\delta}\\end{pmatrix},\\quad R(\\delta)\\ket{x}=e^{${u}x\\delta}\\ket{x},\\qquad S=R(\\tfrac{\\pi}{2}),\\ T=R(\\tfrac{\\pi}{4}),\\ Z=R(\\pi)`)}
+          ${D(`V=\\frac{1+${u}}{2}I+\\frac{1-${u}}{2}X,\\qquad V^{2}=X,\\qquad V^{\\dagger}V=I`)}
+          <p class="course-h">Identités</p>
+          ${D('H^{2}=I,\\quad HXH=Z,\\quad HZH=X,\\quad HYH=-Y,\\quad XZX=-Z')}
+          <p>${T('H')} échange ${T('\\ket{0}\\leftrightarrow\\ket{+}')} et ${T('\\ket{1}\\leftrightarrow\\ket{-}')}. Appliquer ${T('A')}, puis ${T('B')}, puis ${T('C')} correspond à la matrice ${T('CBA')}.</p>
+          <p class="course-h">Méthode : prouver une identité</p>
+          <p>Par linéarité, deux opérateurs sont égaux s’ils agissent pareil sur ${T('\\ket{0}')} et ${T('\\ket{1}')} (sur les ${T('2^n')} états de base pour ${T('n')} qubits) : soit on traite ${T('x=0')} puis ${T('x=1')}, soit on fait le produit matriciel dans le bon ordre.</p>
+          ${exBox('Exemple : HXH = Z de deux façons', `
+            ${D('HXH\\ket{0}=HX\\ket{+}=H\\ket{+}=\\ket{0},\\qquad HXH\\ket{1}=HX\\ket{-}=-H\\ket{-}=-\\ket{1}')}
+            ${D('HX=\\frac{1}{\\sqrt{2}}\\begin{pmatrix}1&1\\\\-1&1\\end{pmatrix},\\qquad (HX)H=\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}=Z')}`, 'hxh')}
+          ${exBox('Niveau + : construire un état quelconque avec H et R', `
+            ${D(`\\ket{0}\\xrightarrow{H}\\frac{\\ket{0}+\\ket{1}}{\\sqrt{2}}\\xrightarrow{R(\\theta)}\\frac{\\ket{0}+e^{${u}\\theta}\\ket{1}}{\\sqrt{2}}\\xrightarrow{H}e^{${u}\\theta/2}\\Big(\\cos\\tfrac{\\theta}{2}\\ket{0}-${u}\\sin\\tfrac{\\theta}{2}\\ket{1}\\Big)`)}
+            <p>Puis ${T('R(\\tfrac{\\pi}{2}+\\varphi)')} multiplie ${T('\\ket{1}')} par ${T(`${u}e^{${u}\\varphi}`)} : on obtient ${T(`e^{${u}\\theta/2}\\big(\\cos\\tfrac{\\theta}{2}\\ket{0}+e^{${u}\\varphi}\\sin\\tfrac{\\theta}{2}\\ket{1}\\big)`)} ; la phase globale ${T(`e^{${u}\\theta/2}`)} n’a aucun effet physique.</p>
+            ${resume(`les deux identités intermédiaires de la fiche (développements de 1 + e^(${u}θ) et 1 − e^(${u}θ)) ne sont pas recopiées.`)}`)}`,
+
+        multi: `
+          <p class="course-h">Portes contrôlées (base ordonnée ${T('\\ket{00},\\ket{01},\\ket{10},\\ket{11}')})</p>
+          ${D('C\\text{-}U=\\ket{0}\\bra{0}\\otimes I+\\ket{1}\\bra{1}\\otimes U=\\begin{pmatrix}I&0\\\\0&U\\end{pmatrix},\\qquad \\ket{0}\\ket{b}\\mapsto\\ket{0}\\ket{b},\\ \\ket{1}\\ket{b}\\mapsto\\ket{1}\\otimes U\\ket{b}')}
+          ${D(`\\mathrm{CNOT}_{1\\to2}=${M([{ type: 'CNOT', control: 0, target: 1 }], 2)},\\qquad \\mathrm{CNOT}_{2\\to1}=${M([{ type: 'CNOT', control: 1, target: 0 }], 2)}`)}
+          ${D(`\\mathrm{CZ}=${M([{ type: 'CZ', q1: 0, q2: 1 }], 2)},\\qquad \\mathrm{SWAP}=${M([{ type: 'SWAP', q1: 0, q2: 1 }], 2)}`)}
+          ${D(`\\mathrm{CNOT}_{2\\to1}=I\\otimes\\ket{0}\\bra{0}+X\\otimes\\ket{1}\\bra{1},\\qquad \\text{C-Phase}(\\delta)=\\mathrm{diag}(1,1,1,e^{${u}\\delta}),\\qquad \\mathrm{CZ}=\\text{C-Phase}(\\pi)`)}
+          ${D('\\text{Toffoli}=\\mathrm{diag}(I_6,X)\\in U(8),\\qquad C^{2}\\text{-}U=\\mathrm{diag}(I_6,U)')}
+          <p class="course-h">Contrôle sur |0⟩, conjugaison, oracle</p>
+          ${D('C_{\\circ}\\text{-}U=(X\\otimes I)\\,C\\text{-}U\\,(X\\otimes I),\\qquad (I\\otimes W)\\,C\\text{-}U\\,(I\\otimes W^{\\dagger})=C\\text{-}(WUW^{\\dagger})')}
+          <p>Exemple de conjugaison : avec ${T('W=H')} et ${T('U=X')}, ${T('HXH=Z')} donne ${T('\\mathrm{CZ}=(I\\otimes H)\\,\\mathrm{CNOT}_{1\\to2}\\,(I\\otimes H)')}. ${ex('cz-hcnoth', 'Charger')} ${ex('ctrl0', 'Contrôle sur |0⟩')}</p>
+          ${D('U_f\\ket{x,y}=\\ket{x,\\,y\\oplus f(x)},\\quad x\\in\\{0,1\\}^{k},\\ y\\in\\{0,1\\},\\qquad U_f^{2}=I')}
+          <p class="course-h">Règles de propagation et de rétroaction</p>
+          <ul class="course-list">
+            <li>Un ${T('X')} (erreur de bit) se propage du contrôle vers la cible : ${T('\\mathrm{CNOT}_{1\\to2}(X\\otimes I)\\mathrm{CNOT}_{1\\to2}=X\\otimes X')}. ${ex('prop-x', 'Charger')}</li>
+            <li>Un ${T('Z')} (erreur de phase) se propage de la cible vers le contrôle : ${T('\\mathrm{CNOT}_{1\\to2}(I\\otimes Z)\\mathrm{CNOT}_{1\\to2}=Z\\otimes Z')}. ${ex('prop-z', 'Charger')}</li>
+            <li><strong>Rétroaction de phase d’une porte contrôlée</strong> : si la cible est un vecteur propre de ${T('U')}, ${T(`U\\ket{u}=e^{${u}\\varphi}\\ket{u}`)}, alors ${T(`C\\text{-}U\\big(\\ket{x}\\otimes\\ket{u}\\big)=e^{${u}x\\varphi}\\ket{x}\\otimes\\ket{u}`)} : la cible ne change pas, la phase « remonte » sur le contrôle. Exemple : ${T(`S\\ket{1}=${u}\\ket{1}`)}, donc ${T(`C\\text{-}S\\,\\ket{+}\\ket{1}=\\tfrac{1}{\\sqrt{2}}(\\ket{0}+${u}\\ket{1})\\ket{1}`)}. ${ex('kickback', 'Charger')}</li>
+          </ul>
+          ${exBox('Toffoli généralisée avec V (Série 5, ex. 5)', `
+            <p>Circuit : ${T('C\\text{-}V_{2\\to3}')}, ${T('\\mathrm{CNOT}_{1\\to2}')}, ${T('C\\text{-}V^{\\dagger}_{2\\to3}')}, ${T('\\mathrm{CNOT}_{1\\to2}')}, ${T('C\\text{-}V_{1\\to3}')}. La cible subit ${T('V^{a}\\,(V^{\\dagger})^{a\\oplus b}\\,V^{b}')} : c’est ${T('I')} sauf si ${T('a=b=1')}, où l’on obtient ${T('V^{2}=X')}. Le circuit vaut donc Toffoli.</p>`, 'toffoli-v')}`,
+
+        equiv: `
+          <p>Deux circuits sont égaux s’ils ont la même action sur tous les états de base (linéarité). Trois outils :</p>
+          <ol class="course-list">
+            <li><strong>(a) Table sur la base.</strong> Pour chaque ${T('\\ket{ab}')} (ou ${T('\\ket{abc}')}), suivre l’état porte après porte ; si une porte crée une superposition (H), développer puis continuer terme à terme. Éditeur : onglet « Table d’action ».</li>
+            <li><strong>(b) Matrices.</strong> Écrire chaque porte en ${T('4\\times4')} par colonnes (colonne ${T('\\ket{ab}')} = image de ${T('\\ket{ab}')}), utiliser les blocs ${T('2\\times2')} et multiplier dans l’ordre inverse du temps. Éditeur : onglet « Matrices par colonne ».</li>
+            <li><strong>(c) Raisonnement par cas sur les contrôles.</strong> Si les contrôles restent des états de base, fixer ${T('(a,b)')} et écrire le produit des opérateurs réellement subis par la cible ; suivre la valeur du contrôle si un CNOT la modifie (${T('b\\to a\\oplus b')}).</li>
+          </ol>
+          ${exBox('Matrice par colonnes : CNOT₂→₁', `
+            ${D('\\ket{00}\\mapsto\\ket{00},\\ \\ket{01}\\mapsto\\ket{11},\\ \\ket{10}\\mapsto\\ket{10},\\ \\ket{11}\\mapsto\\ket{01}\\ \\Rightarrow\\ \\text{colonnes } e_0,\\,e_3,\\,e_2,\\,e_1')}`, 'cnot-inv')}
+          ${exBox('Outil (b) : contrôle sur |0⟩ par blocs', `
+            ${D('\\begin{pmatrix}0&I\\\\I&0\\end{pmatrix}\\begin{pmatrix}I&0\\\\0&X\\end{pmatrix}\\begin{pmatrix}0&I\\\\I&0\\end{pmatrix}=\\begin{pmatrix}X&0\\\\0&I\\end{pmatrix}=\\ket{0}\\bra{0}\\otimes X+\\ket{1}\\bra{1}\\otimes I')}
+            <p>La cible est inversée ssi le contrôle vaut ${T('\\ket{0}')}.</p>`, 'ctrl0')}
+          ${exBox('Outil (a) : un X sur le contrôle traverse le CNOT', `
+            ${D('\\ket{a,b}\\xrightarrow{\\mathrm{CNOT}}\\ket{a,\\,b\\oplus a}\\xrightarrow{X_1}\\ket{\\bar{a},\\,b\\oplus a}\\xrightarrow{\\mathrm{CNOT}}\\ket{\\bar{a},\\,b\\oplus a\\oplus\\bar{a}}=\\ket{\\bar{a},\\bar{b}}')}
+            <p>Table : ${T('\\ket{00}\\mapsto\\ket{11}')}, ${T('\\ket{01}\\mapsto\\ket{10}')}, ${T('\\ket{10}\\mapsto\\ket{01}')}, ${T('\\ket{11}\\mapsto\\ket{00}')} : c’est ${T('X\\otimes X')}.</p>`, 'prop-x')}
+          ${exBox('Outil (c), niveau + : porte contrôlée par a ⊕ b', `
+            ${D('\\ket{a}\\ket{b}\\ket{t}\\to\\ket{a}\\ket{a\\oplus b}\\ket{t}\\to\\ket{a}\\ket{a\\oplus b}\\,U^{a\\oplus b}\\ket{t}\\to\\ket{a}\\ket{b}\\,U^{a\\oplus b}\\ket{t}')}
+            <p>Avec ${T('U^{0}=I')} : la cible subit ${T('U')} ssi ${T('a\\neq b')}, et les contrôles sont restaurés. (Dans l’exemple chargé, ${T('U=H')}.)</p>`, 'ctrl-xor')}`,
+
+        prep: `
+          <p class="course-h">États de Bell (${T('x,y\\in\\{0,1\\}')})</p>
+          ${D('\\ket{\\beta_{xy}}=\\mathrm{CNOT}_{1\\to2}(H\\otimes I)\\ket{xy},\\qquad \\ket{xy}=(X^{x}\\otimes X^{y})\\ket{00}')}
+          ${D('\\ket{\\beta_{00}}=\\frac{\\ket{00}+\\ket{11}}{\\sqrt{2}},\\quad \\ket{\\beta_{01}}=\\frac{\\ket{01}+\\ket{10}}{\\sqrt{2}},\\quad \\ket{\\beta_{10}}=\\frac{\\ket{00}-\\ket{11}}{\\sqrt{2}},\\quad \\ket{\\beta_{11}}=\\frac{\\ket{01}-\\ket{10}}{\\sqrt{2}}')}
+          <p>Ils forment une base orthonormée (le cours note ${T('\\ket{B_0^{+}}')} le premier). ${ex('bell00', '|β₀₀⟩')} ${ex('bell01', '|β₀₁⟩')} ${ex('bell10', '|β₁₀⟩')} ${ex('bell11', '|β₁₁⟩')}</p>
+          <p class="course-h">Méthode : lire l’état cible et en déduire le circuit</p>
+          <ol class="course-list">
+            <li>Repérer un qubit « source » en superposition : ${T('H')}, précédé de ${T('X')} si le signe relatif est ${T('-')} (car ${T('HX\\ket{0}=\\ket{-}')}).</li>
+            <li>Les qubits égaux à la source dans chaque terme : ${T('\\mathrm{CNOT}')} depuis la source.</li>
+            <li>Les qubits opposés à la source : ajouter un ${T('X')}.</li>
+            <li>Toujours vérifier par le calcul (entraînement : exercice « Préparer un état »).</li>
+          </ol>
+          ${exBox('Exemple : préparer (|010⟩ + |101⟩)/√2 à partir de |000⟩', `
+            <p>Le qubit 3 est égal au qubit 1, le qubit 2 lui est opposé : ${T('H_1,\\ \\mathrm{CNOT}_{1\\to2},\\ \\mathrm{CNOT}_{1\\to3},\\ X_2')}.</p>
+            ${D('\\ket{000}\\xrightarrow{H_1}\\tfrac{1}{\\sqrt{2}}(\\ket{000}+\\ket{100})\\to\\tfrac{1}{\\sqrt{2}}(\\ket{000}+\\ket{110})\\to\\tfrac{1}{\\sqrt{2}}(\\ket{000}+\\ket{111})\\xrightarrow{X_2}\\tfrac{1}{\\sqrt{2}}(\\ket{010}+\\ket{101})')}`, 'prep-010-101')}
+          ${exBox('GHZ avec un signe − (Série 5, ex. 4)', `
+            ${D('X_1,\\ H_1,\\ \\mathrm{CNOT}_{1\\to2},\\ \\mathrm{CNOT}_{1\\to3}:\\quad \\ket{000}\\mapsto\\frac{\\ket{000}-\\ket{111}}{\\sqrt{2}}')}`, 'ghz-minus')}`,
+
+        suivi: `
+          <p class="course-h">Méthode : calcul étape par étape</p>
+          <ol class="course-list">
+            <li>Écrire l’état d’entrée développé sur la base.</li>
+            <li>Pour chaque coupe ${T('\\ket{\\psi_k}')}, appliquer la porte terme à terme : CNOT inverse la cible si le contrôle vaut 1 ; ${T('H')} remplace ${T('\\ket{0}\\to\\frac{\\ket{0}+\\ket{1}}{\\sqrt{2}}')} et ${T('\\ket{1}\\to\\frac{\\ket{0}-\\ket{1}}{\\sqrt{2}}')} ; CZ met un signe − si les deux qubits valent 1. (Éditeur : onglet « Détail étape par étape ».)</li>
+            <li>À la fin, regrouper et factoriser : ${T('\\alpha\\ket{A}\\ket{0}+\\beta\\ket{A}\\ket{1}=\\ket{A}\\otimes(\\alpha\\ket{0}+\\beta\\ket{1})')}.</li>
+          </ol>
+          <p class="course-h">Rétroaction de phase et évaluation parallèle</p>
+          ${D('U_f\\big(\\ket{x}\\otimes\\ket{-}\\big)=\\ket{x}\\otimes\\frac{\\ket{f(x)}-\\ket{1\\oplus f(x)}}{\\sqrt{2}}=(-1)^{f(x)}\\ket{x}\\otimes\\ket{-}')}
+          ${D('U_f\\big(H\\ket{0}\\otimes\\ket{0}\\big)=\\frac{1}{\\sqrt{2}}\\big(\\ket{0,f(0)}+\\ket{1,f(1)}\\big)')}
+          <p>${T('f')} est évaluée en 0 et en 1 en un seul appel, mais une mesure ne donne qu’une des deux valeurs. ${ex('parallel', 'Charger')}</p>
+          ${exBox('Algorithme de Deutsch (f : {0,1} → {0,1} constante ou équilibrée ?)', `
+            ${D('\\ket{\\psi_1}=H\\ket{0}\\otimes H\\ket{1}=\\tfrac{1}{\\sqrt{2}}(\\ket{0}+\\ket{1})\\otimes\\ket{-}')}
+            ${D('\\ket{\\psi_2}=U_f\\ket{\\psi_1}=(-1)^{f(0)}\\,\\frac{\\ket{0}+(-1)^{f(0)\\oplus f(1)}\\ket{1}}{\\sqrt{2}}\\otimes\\ket{-}')}
+            ${D('\\ket{\\psi_3}=(H\\otimes I)\\ket{\\psi_2}=\\pm\\ket{f(0)\\oplus f(1)}\\otimes\\ket{-}')}
+            <p>La mesure du qubit 1 donne 0 avec probabilité 1 ssi ${T('f(0)=f(1)')} (constante) ; un seul appel à ${T('U_f')} suffit.</p>
+            <p class="flex flex-wrap gap-1.5">${ex('deutsch-0', 'f = 0')} ${ex('deutsch-1', 'f = 1')} ${ex('deutsch-id', 'f = x')} ${ex('deutsch-not', 'f = x̄')}</p>`)}
+          ${exBox('Non-clonage (preuve par linéarité)', `
+            <p>Si ${T('U(\\ket{\\psi}\\otimes\\ket{0})=\\ket{\\psi}\\otimes\\ket{\\psi}')} pour tout ${T('\\ket{\\psi}')}, alors ${T('U\\ket{00}=\\ket{00}')} et ${T('U\\ket{10}=\\ket{11}')}, donc par linéarité ${T('U(\\ket{+}\\otimes\\ket{0})=\\tfrac{1}{\\sqrt{2}}(\\ket{00}+\\ket{11})')}. Or ${T('\\ket{+}\\otimes\\ket{+}=\\tfrac{1}{2}(\\ket{00}+\\ket{01}+\\ket{10}+\\ket{11})')} : contradiction.</p>
+            ${resume('preuve condensée en un paragraphe ; les étapes et la conclusion sont celles de la fiche.')}`)}`,
+
+        pieges: `
+          <ul class="course-list">
+            <li>Le bra est le transposé conjugué du ket.</li>
+            <li>L’ordre des matrices est l’inverse de l’ordre du circuit.</li>
+            <li>${T('A\\otimes B\\neq B\\otimes A')} : respecter l’ordre des qubits (fil du haut à gauche).</li>
+            <li>${T('\\langle A\\rangle^{2}')} (carré de la moyenne) ${T('\\neq\\langle A^{2}\\rangle')} (moyenne du carré).</li>
+            <li>Renormaliser l’état après une mesure.</li>
+            <li>Phase globale : on l’ignore ; phase relative : jamais.</li>
+            <li>Superposition (cohérences ${T('\\rho_{01}\\neq0')}) ${T('\\neq')} mélange (${T('\\rho')} diagonale).</li>
+            <li>${T('\\tfrac{1}{\\sqrt{2}}(\\ket{00}+\\ket{11})')} est un état pur (intriqué), même si un énoncé l’appelle « mixte ».</li>
+            <li>Dans un CNOT : contrôle = point noir, cible = ${T('\\oplus')} (ou boîte X). Fil du haut = qubit 1.</li>
+            <li>Un point marqué δ seul sur un fil est la porte Phase(δ), pas un contrôle.</li>
+          </ul>`,
+      };
+
+      const toc = COURSE_SECTIONS.map((sct) => `<button type="button" data-action="course-goto" data-sec="${sct.id}" class="course-toc-btn">${escapeHtml(sct.title)} <span class="text-slate-400">${sct.ref}</span></button>`).join('');
+      const sections = COURSE_SECTIONS.map((sct) => `
+        <details id="course-${sct.id}" data-sec="${sct.id}" class="course-sec" ${open[sct.id] ? 'open' : ''}>
+          <summary><span>${escapeHtml(sct.title)}</span><span class="course-ref">${sct.ref}</span></summary>
+          <div class="course-body">${body[sct.id]}</div>
+        </details>`).join('');
+
+      return `
+        <div class="space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-base font-bold text-slate-900">Rappel de cours — circuits quantiques (fiche §17 à §21)</h2>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-action="course-all" data-open="1" class="course-btn">Tout déplier</button>
+                <button type="button" data-action="course-all" data-open="0" class="course-btn">Tout replier</button>
+              </div>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed">Contenu reformulé à partir de la fiche ; les formules sont reprises à l’identique (unité imaginaire ${T(u)}, modifiable dans l’en-tête). Les passages condensés sont marqués « ✎ Résumé », et les listes « Au TD maintenant » ne sont pas reprises. Chaque exemple se charge dans l’éditeur ; ceux marqués ⟷ remplissent aussi l’outil de comparaison.</p>
+            <nav id="course-toc" class="flex flex-wrap gap-2" aria-label="Sommaire du rappel de cours">${toc}</nav>
+          </div>
+          ${sections}
         </div>
       `;
     }
@@ -2284,7 +3216,7 @@
         if (active.id) {
           restore = { sel: '#' + CSS.escape(active.id), start: active.selectionStart, end: active.selectionEnd };
         } else if (active.dataset && active.dataset.action) {
-          const keys = ['action', 'gateId', 'q', 'type', 'tab', 'mode', 'n', 'difficulty', 'idx', 'angle'];
+          const keys = ['action', 'gateId', 'q', 'type', 'tab', 'mode', 'n', 'difficulty', 'idx', 'angle', 'slot', 'ex', 'sec', 'f', 'open', 'scroll'];
           const attr = (k) => 'data-' + k.replace(/[A-Z]/g, (m) => '-' + m.toLowerCase());
           restore = {
             sel: keys.filter((k) => active.dataset[k] !== undefined)
@@ -2309,7 +3241,7 @@
               </div>
 
               <!-- Onglets principaux -->
-              <nav class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200/80 order-3 sm:order-2 w-full sm:w-auto justify-center">
+              <nav id="main-nav" class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200/80 order-3 sm:order-2 w-full sm:w-auto justify-center">
                 <button
                   type="button"
                   data-action="set-mode"
@@ -2321,7 +3253,7 @@
                   }"
                 >
                   ${ICONS.sliders}
-                  <span>Éditeur &amp; Correcteur</span>
+                  <span>Éditeur</span>
                 </button>
                 <button
                   type="button"
@@ -2334,7 +3266,20 @@
                   }"
                 >
                   ${ICONS.gradCap}
-                  <span>Mode Entraînement</span>
+                  <span>Entraînement</span>
+                </button>
+                <button
+                  type="button"
+                  data-action="set-mode"
+                  data-mode="course"
+                  class="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
+                    appState.mode === 'course'
+                      ? 'bg-white text-indigo-700 shadow-sm'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }"
+                >
+                  ${ICONS.bookOpen}
+                  <span>Rappel de cours</span>
                 </button>
               </nav>
 
@@ -2342,6 +3287,14 @@
               <div class="flex items-center gap-2 order-2 sm:order-3">
                 <button
                   type="button"
+                  id="guide-btn"
+                  data-action="start-guide"
+                  title="Relancer le guide interactif"
+                  class="px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition-colors"
+                >❓ Guide</button>
+                <button
+                  type="button"
+                  id="imag-toggle"
                   data-action="toggle-imag"
                   title="Basculer l'unité imaginaire entre j (physique/élec) et i (maths)"
                   class="px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-mono font-semibold text-slate-700 transition-colors"
@@ -2356,7 +3309,7 @@
             <!-- Rappel de convention & statistiques -->
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
               <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-slate-200 font-mono text-slate-600">
-                Convention : ${tex('\\ket{q_0q_1\\cdots}', false, '|q₀ q₁…⟩')} (q₀ en haut, chiffre de gauche)
+                Convention : ${tex('\\ket{q_1q_2\\cdots}', false, '|q₁ q₂…⟩')} (q₁ = fil du haut = chiffre de gauche)
               </span>
               ${
                 appState.mode === 'training'
@@ -2377,7 +3330,7 @@
               }
             </div>
 
-            ${appState.mode === 'editor' ? renderEditorMode() : renderTrainingMode()}
+            ${appState.mode === 'editor' ? renderEditorMode() : appState.mode === 'training' ? renderTrainingMode() : renderCourseMode()}
           </main>
         `;
         if (restore && restore.sel) {
@@ -2409,6 +3362,19 @@
 
     function handleAddGate() {
       const ed = appState.editor;
+      if (ed.selectedGateType === 'MEAS') {
+        // Mesure finale : un symbole en fin de fil (pas une colonne du circuit unitaire)
+        const q = ed.paramTarget;
+        if (ed.measured[q]) {
+          showToast(`q${SUBSCRIPTS[q]} est déjà mesuré. Cliquez sur le symbole de mesure pour le retirer.`, 'info');
+          return;
+        }
+        pushHistory();
+        ed.measured[q] = true;
+        showToast(`Mesure ajoutée en fin de fil q${SUBSCRIPTS[q]} (onglet « Mesure » des résultats).`, 'info');
+        renderApp();
+        return;
+      }
       const editing = ed.editingGateId !== null && ed.gates.some((g) => g.id === ed.editingGateId);
       const id = editing ? ed.editingGateId : `g-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
       let angle = ed.paramAngle;
@@ -2423,8 +3389,21 @@
       }
 
       let gate = null;
-      if (['H', 'X', 'Y', 'Z', 'S', 'T'].includes(ed.selectedGateType)) {
+      if (['H', 'X', 'Y', 'Z', 'S', 'T', 'V', 'Vdg'].includes(ed.selectedGateType)) {
         gate = { id, type: ed.selectedGateType, target: ed.paramTarget };
+      } else if (CU_PALETTE[ed.selectedGateType]) {
+        if (ed.paramControl === ed.paramTarget) {
+          showToast('Le contrôle et la cible doivent être deux fils différents.', 'error');
+          return;
+        }
+        const d = CU_PALETTE[ed.selectedGateType];
+        gate = { id, type: 'CU', u: d.u, ctrl0: !!(d.ctrl0 || ed.paramCtrl0), control: ed.paramControl, target: ed.paramTarget };
+      } else if (ed.selectedGateType === 'UF') {
+        if (ed.paramControl === ed.paramTarget) {
+          showToast('Les fils x et y de l’oracle doivent être différents.', 'error');
+          return;
+        }
+        gate = { id, type: 'UF', x: ed.paramControl, y: ed.paramTarget, f: ed.paramF };
       } else if (ed.selectedGateType === 'P') {
         gate = { id, type: 'P', target: ed.paramTarget, angle };
       } else if (ed.selectedGateType === 'CNOT') {
@@ -2496,9 +3475,11 @@
       const ed = appState.editor;
       const g = ed.gates.find((x) => x.id === gateId);
       if (!g) return;
-      ed.selectedGateType = g.type;
+      ed.selectedGateType = g.type === 'CU' ? cuPaletteType(g) : g.type;
       ed.customPiFrac = ['P', 'CPHASE'].includes(g.type) ? angleFieldFor(g.angle) : '';
-      if (['H', 'X', 'Y', 'Z', 'S', 'T', 'P', 'TOFFOLI'].includes(g.type)) ed.paramTarget = g.target;
+      if ([...ONE_Q, 'TOFFOLI'].includes(g.type)) ed.paramTarget = g.target;
+      if (g.type === 'CU') { ed.paramControl = g.control; ed.paramTarget = g.target; ed.paramCtrl0 = !!g.ctrl0; }
+      if (g.type === 'UF') { ed.paramControl = g.x; ed.paramTarget = g.y; ed.paramF = g.f; }
       if (g.type === 'CNOT') { ed.paramControl = g.control; ed.paramTarget = g.target; }
       if (['CZ', 'CPHASE', 'SWAP'].includes(g.type)) { ed.paramControl = g.q1; ed.paramQ2 = g.q2; }
       if (g.type === 'FREDKIN') ed.paramControl = g.control;
@@ -2509,11 +3490,65 @@
       if (pal) pal.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
+    /** Copie un circuit (porte par porte) en lui donnant des identifiants neufs. */
+    const cloneGates = (gates, prefix) => gates.map((g, i) => ({ ...g, id: `${prefix}-${Date.now()}-${i}-${Math.random().toString(36).slice(2, 5)}` }));
+
+    /** Charge un exemple célèbre dans l'éditeur (réversible par « Annuler ») ; prépare la comparaison si l'exemple en a une. */
+    function loadExample(id, { goEditor = false } = {}) {
+      const ex = FAMOUS_EXAMPLES.find((e) => e.id === id);
+      if (!ex) return;
+      const ed = appState.editor;
+      pushHistory();
+      ed.nQubits = ex.nQubits;
+      ed.inputs = [...ex.inputs];
+      ed.gates = cloneGates(ex.gates, 'ex');
+      ed.measured = Array.from({ length: ex.nQubits }, (_, q) => !!(ex.measured && ex.measured[q]));
+      resetPalette(ex.nQubits);
+      if (ex.compare) {
+        appState.compare.A = { nQubits: ex.nQubits, inputs: [...ex.inputs], gates: cloneGates(ex.gates, 'ca'), label: ex.label };
+        appState.compare.B = { nQubits: ex.nQubits, inputs: [...ex.inputs], gates: cloneGates(ex.compare, 'cb'), label: 'Circuit de référence' };
+      }
+      if (goEditor) appState.mode = 'editor';
+      renderApp();
+      showToast(ex.compare ? `« ${ex.label} » chargé. Le circuit de référence est placé en B dans l’outil de comparaison.` : `« ${ex.label} » chargé dans l’éditeur.`, 'info');
+    }
+
+    /** Matrices égales (exactement) ? */
+    const matEq = (A, B) => A.every((row, i) => row.every((z, j) => cEq(z, B[i][j], 1e-9)));
+
+    /** Compare deux circuits : exactement égaux, égaux à une phase globale près, ou première base d'entrée qui diffère. */
+    function compareCircuits(A, B) {
+      if (A.nQubits !== B.nQubits) return { kind: 'size' };
+      const UA = computeCircuitUnitary(A.gates, A.nQubits);
+      const UB = computeCircuitUnitary(B.gates, B.nQubits);
+      if (matEq(UA, UB)) return { kind: 'exact', UA, UB };
+      // λ tel que U_B = λ U_A (|λ| = 1) ?
+      let lambda = null;
+      outer: for (let i = 0; i < UA.length; i++) {
+        for (let j = 0; j < UA.length; j++) {
+          if (cAbs(UA[i][j]) > 1e-9) {
+            const a = UA[i][j], b = UB[i][j], d = cAbs2(a);
+            lambda = { re: (b.re * a.re + b.im * a.im) / d, im: (b.im * a.re - b.re * a.im) / d };
+            break outer;
+          }
+        }
+      }
+      if (lambda && Math.abs(cAbs(lambda) - 1) < 1e-9 && matEq(UB, UA.map((row) => row.map((z) => cMul(lambda, z))))) {
+        return { kind: 'phase', lambda, UA, UB };
+      }
+      const dim = UA.length;
+      for (let x = 0; x < dim; x++) {
+        const colA = UA.map((row) => row[x]), colB = UB.map((row) => row[x]);
+        if (!colA.every((z, i) => cEq(z, colB[i], 1e-9))) return { kind: 'diff', x, colA, colB, UA, UB };
+      }
+      return { kind: 'exact', UA, UB };
+    }
+
     /** Historique des circuits de l'éditeur : « Annuler » restaure l'état précédent de toute action. */
     const editHistory = [];
     function pushHistory() {
       const ed = appState.editor;
-      editHistory.push(JSON.parse(JSON.stringify({ nQubits: ed.nQubits, inputs: ed.inputs, gates: ed.gates })));
+      editHistory.push(JSON.parse(JSON.stringify({ nQubits: ed.nQubits, inputs: ed.inputs, gates: ed.gates, measured: ed.measured })));
       if (editHistory.length > 100) editHistory.shift();
     }
     function undoLast() {
@@ -2523,6 +3558,7 @@
       ed.nQubits = snap.nQubits;
       ed.inputs = snap.inputs;
       ed.gates = snap.gates;
+      ed.measured = snap.measured || Array.from({ length: snap.nQubits }, () => false);
       resetPalette(snap.nQubits);
       showToast('Action annulée.', 'info');
       renderApp();
@@ -2531,13 +3567,13 @@
     /** Remet la palette dans un état cohérent après un changement de circuit (nombre de qubits, exemple…). */
     function resetPalette(n) {
       const ed = appState.editor;
-      if (n === 1 && ['CNOT', 'CZ', 'CPHASE', 'SWAP', 'TOFFOLI', 'FREDKIN'].includes(ed.selectedGateType)) {
+      if (n === 1 && (['CNOT', 'CZ', 'CPHASE', 'SWAP', 'TOFFOLI', 'FREDKIN', 'UF'].includes(ed.selectedGateType) || CU_PALETTE[ed.selectedGateType])) {
         ed.selectedGateType = 'H';
       } else if (n === 2 && ['TOFFOLI', 'FREDKIN'].includes(ed.selectedGateType)) {
         ed.selectedGateType = 'CNOT';
       }
       ed.paramControl = 0;
-      ed.paramTarget = ed.selectedGateType === 'CNOT' && n > 1 ? 1 : 0;
+      ed.paramTarget = (ed.selectedGateType === 'CNOT' || ed.selectedGateType === 'UF' || CU_PALETTE[ed.selectedGateType]) && n > 1 ? 1 : 0;
       ed.paramQ2 = n > 1 ? 1 : 0;
       ed.selectedGateId = null;
       ed.editingGateId = null;
@@ -2546,7 +3582,7 @@
     function startNewExercise(diff) {
       const tr = appState.training;
       tr.difficulty = diff || tr.difficulty;
-      tr.exercise = generateTrainingExercise(tr.difficulty);
+      tr.exercise = generateExercise(tr.exType, tr.difficulty);
       tr.selectedOptionIdx = null;
       tr.hintLevel = 0;
       tr.counted = false;
@@ -2622,8 +3658,8 @@
           if (newN === ed.nQubits) break; // même nombre : rien à faire
           pushHistory();
           // On conserve les entrées et les portes compatibles ; seules celles qui touchent un fil supprimé partent
-          const kept = ed.gates.filter((g) =>
-            [g.target, g.control, g.q1, g.q2, g.c1, g.c2, g.t1, g.t2].every((q) => q === undefined || q < newN));
+          const kept = ed.gates.filter((g) => gateWires(g).every((q) => q < newN));
+          ed.measured = Array.from({ length: newN }, (_, q) => !!ed.measured[q]);
           const lost = ed.gates.length - kept.length;
           ed.nQubits = newN;
           ed.inputs = Array.from({ length: newN }, (_, q) => ed.inputs[q] ?? '0');
@@ -2690,10 +3726,30 @@
           renderApp();
           break;
 
+        case 'toggle-ctrl0':
+          ed.paramCtrl0 = !ed.paramCtrl0;
+          renderApp();
+          break;
+
+        case 'set-param-f':
+          ed.paramF = target.dataset.f;
+          renderApp();
+          break;
+
+        case 'toggle-measure': {
+          const q = Number(target.dataset.q);
+          pushHistory();
+          ed.measured[q] = false;
+          showToast(`Mesure retirée de q${SUBSCRIPTS[q]}.`, 'info');
+          renderApp();
+          break;
+        }
+
         case 'select-gate-type': {
           ed.selectedGateType = target.dataset.type;
           if (ed.nQubits > 1) {
-            if (ed.selectedGateType === 'CNOT' && ed.paramControl === ed.paramTarget) {
+            const ctUsed = ed.selectedGateType === 'CNOT' || ed.selectedGateType === 'UF' || CU_PALETTE[ed.selectedGateType];
+            if (ctUsed && ed.paramControl === ed.paramTarget) {
               ed.paramTarget = ed.paramControl === 0 ? 1 : 0;
             }
             if (['CZ', 'CPHASE', 'SWAP'].includes(ed.selectedGateType) && ed.paramControl === ed.paramQ2) {
@@ -2712,7 +3768,7 @@
         case 'set-param-control': {
           const q = Number(target.dataset.q);
           ed.paramControl = q;
-          if (ed.selectedGateType === 'CNOT' && q === ed.paramTarget) ed.paramTarget = q === 0 ? 1 : 0;
+          if ((ed.selectedGateType === 'CNOT' || ed.selectedGateType === 'UF' || CU_PALETTE[ed.selectedGateType]) && q === ed.paramTarget) ed.paramTarget = q === 0 ? 1 : 0;
           if (['CZ', 'CPHASE', 'SWAP'].includes(ed.selectedGateType) && q === ed.paramQ2) ed.paramQ2 = q === 0 ? 1 : 0;
           renderApp();
           break;
@@ -2733,6 +3789,68 @@
           handleAddGate();
           break;
 
+        case 'start-guide':
+          tourStart();
+          break;
+
+        case 'course-goto': {
+          const sec = target.dataset.sec;
+          appState.courseOpen[sec] = true;
+          renderApp();
+          const el = document.getElementById('course-' + sec);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          break;
+        }
+
+        case 'course-all':
+          COURSE_SECTIONS.forEach((sct) => { appState.courseOpen[sct.id] = target.dataset.open === '1'; });
+          renderApp();
+          break;
+
+        case 'load-example':
+          loadExample(target.dataset.ex, { goEditor: true });
+          if (target.dataset.scroll === 'compare') {
+            const el = document.getElementById('compare-panel');
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+          break;
+
+        case 'cmp-set': {
+          const slot = target.dataset.slot;
+          appState.compare[slot] = { nQubits: ed.nQubits, inputs: [...ed.inputs], gates: cloneGates(ed.gates, 'c' + slot), label: 'Circuit de l’éditeur' };
+          showToast(`Circuit actuel placé en ${slot}.`, 'info');
+          renderApp();
+          break;
+        }
+
+        case 'cmp-edit': {
+          const slot = appState.compare[target.dataset.slot];
+          if (!slot) break;
+          pushHistory();
+          ed.nQubits = slot.nQubits;
+          ed.inputs = [...slot.inputs];
+          ed.gates = cloneGates(slot.gates, 'ed');
+          ed.measured = Array.from({ length: slot.nQubits }, () => false);
+          resetPalette(slot.nQubits);
+          showToast(`Circuit ${target.dataset.slot} ouvert dans l’éditeur. Modifiez-le puis replacez-le en ${target.dataset.slot}.`, 'info');
+          renderApp();
+          break;
+        }
+
+        case 'cmp-swap': {
+          const t = appState.compare.A;
+          appState.compare.A = appState.compare.B;
+          appState.compare.B = t;
+          renderApp();
+          break;
+        }
+
+        case 'cmp-clear':
+          appState.compare.A = null;
+          appState.compare.B = null;
+          renderApp();
+          break;
+
         case 'compute-result': {
           // Les résultats sont recalculés en direct : ce bouton ne fait que les montrer
           const resEl = document.getElementById('editor-results');
@@ -2751,6 +3869,12 @@
           break;
 
         case 'new-exercise':
+          startNewExercise(tr.difficulty);
+          break;
+
+        case 'set-extype':
+          if (target.dataset.type === tr.exType) break;
+          tr.exType = target.dataset.type;
           startNewExercise(tr.difficulty);
           break;
 
@@ -2802,7 +3926,8 @@
           pushHistory();
           ed.nQubits = tr.exercise.nQubits;
           ed.inputs = [...tr.exercise.inputs];
-          ed.gates = tr.exercise.gates.map((g, i) => ({ ...g, id: `tr-ed-${Date.now()}-${i}` }));
+          ed.gates = cloneGates(tr.exercise.gates, 'tr-ed');
+          ed.measured = Array.from({ length: ed.nQubits }, () => false);
           resetPalette(ed.nQubits);
           appState.mode = 'editor';
           renderApp();
@@ -2813,19 +3938,16 @@
       }
     });
 
+    // Sections repliables du cours : on mémorise l'état ouvert/fermé (l'événement toggle ne remonte pas : capture)
+    document.getElementById('app').addEventListener('toggle', (event) => {
+      const d = event.target;
+      if (d && d.matches && d.matches('details.course-sec')) appState.courseOpen[d.dataset.sec] = d.open;
+    }, true);
+
     // Délégation pour le menu déroulant des exemples célèbres
     document.getElementById('app').addEventListener('change', (event) => {
       if (event.target && event.target.id === 'famous-example-select') {
-        const exampleId = event.target.value;
-        const ex = FAMOUS_EXAMPLES.find((e) => e.id === exampleId);
-        if (!ex) return;
-        const ed = appState.editor;
-        pushHistory();
-        ed.nQubits = ex.nQubits;
-        ed.inputs = [...ex.inputs];
-        ed.gates = ex.gates.map((g, i) => ({ ...g, id: `ex-${Date.now()}-${i}` }));
-        resetPalette(ex.nQubits);
-        renderApp();
+        loadExample(event.target.value);
       }
     });
 
@@ -2844,9 +3966,278 @@
       }
     });
 
+    /* =========================================================================
+     * 9ter. GUIDE INTERACTIF (même mécanisme que « Mon Cash Étudiant »)
+     * Le guide ne fait que changer d'onglet et montrer des éléments : il ne touche jamais au circuit.
+     * ========================================================================= */
+
+    const GUIDE_KEY = 'qubitlab_guide_vu';
+    const TOUR = [
+      { mode: 'editor', sel: '#main-nav', t: '🧭 Trois onglets', x: 'L’Éditeur pour construire et calculer un circuit, l’Entraînement pour s’exercer, le Rappel de cours pour réviser la fiche (§17 à §21).' },
+      { mode: 'editor', sel: '#qubit-count', t: '🔢 Nombre de qubits', x: 'Choisissez 1, 2 ou 3 fils. En réduisant, seules les portes qui touchent un fil supprimé disparaissent, et « Annuler » les rend.' },
+      { mode: 'editor', sel: '#famous-example-select', t: '📚 Exemples célèbres', x: 'Les exemples de la fiche, rangés par section : états de Bell, GHZ, SWAP par 3 CNOT, propagation d’erreurs, Toffoli avec V, Deutsch… Ceux marqués ⟷ remplissent aussi l’outil de comparaison.' },
+      { mode: 'editor', sel: '#circuit-svg [data-action="toggle-input"]', t: '🎛️ États d’entrée', x: 'Cliquez sur l’état écrit au début d’un fil (ou Entrée au clavier) pour passer de |0⟩ à |1⟩, |+⟩ puis |−⟩.' },
+      { mode: 'editor', sel: '#circuit-svg', t: '🔌 Le schéma', x: 'Fil du haut = qubit 1 = chiffre de gauche. Cliquez sur une porte pour la sélectionner, puis sur le × rouge pour la supprimer (au clavier : Tab jusqu’à la porte, puis Suppr). « Modifier ses paramètres » la change sans la déplacer.' },
+      { mode: 'editor', sel: '#palette-1q', t: '1️⃣ Portes à un qubit', x: 'H, X, Y, Z, S, T, R(δ) (= Phase(δ)), V et V† (V² = X). Choisissez la porte, puis le fil.' },
+      { mode: 'editor', sel: '#palette-2q', t: '2️⃣ Portes à deux qubits', x: 'CNOT, CZ, C-Phase(δ) et SWAP. Pour un CNOT : contrôle ● puis cible ⊕.' },
+      { mode: 'editor', sel: '#palette-ctrl', t: '🎯 Portes contrôlées', x: 'CH, CY, CS, CT, CS†, CT†, CV, CV† et CNOT à contrôle sur |0⟩ (◦). Le bouton « Contrôle sur |0⟩ » remplace le point noir par un rond vide.' },
+      { mode: 'editor', sel: '#palette-3q', t: '3️⃣ Portes à trois qubits', x: 'Toffoli (CCNOT) et Fredkin (CSWAP), disponibles avec 3 qubits.' },
+      { mode: 'editor', sel: '#palette-other', t: '🧪 Oracle et mesure', x: 'U_f : |x, y⟩ ↦ |x, y ⊕ f(x)⟩ avec f au choix (0, 1, x, x̄). M : mesure en fin de fil, résultat classique en double trait.' },
+      { mode: 'editor', sel: '#palette-config', t: '⚙️ Réglages de la porte', x: 'Choix des fils (contrôle, cible) et, pour R(δ) et C-Phase(δ), de l’angle : boutons prédéfinis ou fraction de π (ex. 1/8).' },
+      { mode: 'editor', sel: '[data-action="add-gate"]', t: '➕ Ajouter au circuit', x: 'La porte s’ajoute dans une nouvelle colonne, à droite. En mode modification, ce bouton applique les changements.' },
+      { mode: 'editor', sel: '#edit-actions', t: '↩️ Annuler et Vider', x: '« Annuler » revient sur toute modification (ajout, suppression, vidage, nombre de qubits, exemple chargé). « Vider » retire toutes les portes, et reste réversible.' },
+      { mode: 'editor', sel: '[data-action="compute-result"]', t: '⬇️ Aller aux résultats', x: 'Les résultats se recalculent en direct ; ce bouton fait seulement défiler jusqu’à eux.' },
+      { mode: 'editor', sel: '#result-tabs', t: '📊 Onglets de résultats', x: 'Probabilités, détail étape par étape (ket par ket), table d’action, matrices par colonne (ordre inverse, par blocs) et mesure (probabilités et état renormalisé).' },
+      { mode: 'editor', sel: '#imag-toggle', t: '🔁 Unité j ou i', x: 'Basculez l’unité imaginaire entre j (notation de la fiche) et i : toutes les formules suivent.' },
+      { mode: 'editor', sel: '#compare-panel', t: '⟷ Comparer deux circuits', x: 'Placez le circuit courant en A, construisez-en un autre et placez-le en B : l’application dit s’ils ont la même matrice (exactement ou à une phase globale près) et montre la première entrée qui diffère.' },
+      { mode: 'training', sel: '#exercise-types', t: '🎓 Types d’exercices', x: 'Calculer l’état final, préparer un état (§20) ou écrire l’opérateur de chaque colonne (§17).' },
+      { mode: 'training', sel: '#difficulty-cards', t: '📈 Niveaux', x: 'Facile, Normal ou Difficile : plus de qubits et de portes, avec les portes contrôlées dès le niveau Normal.' },
+      { mode: 'training', sel: '#training-help', t: '💡 Indice et solution', x: 'Deux niveaux d’indice (méthode, puis point de contrôle), et une solution détaillée pas à pas.' },
+      { mode: 'training', sel: '#qcm-block', t: '✅ QCM', x: 'Répondez pour obtenir votre score. Après la solution, le QCM se ferme et montre la bonne réponse.' },
+      { mode: 'training', sel: '#training-actions', t: '🛠️ Ouvrir dans l’éditeur', x: 'Chargez le circuit de l’exercice dans l’éditeur pour l’explorer (pour « préparer un état », après avoir répondu), ou tirez un nouvel exercice.' },
+      { mode: 'course', sel: '#course-toc', t: '📖 Rappel de cours', x: 'La fiche reformulée, en sections repliables. Chaque exemple a un bouton « Charger dans l’éditeur ».' },
+      { mode: 'course', sel: '#guide-btn', t: '❓ Relancer le guide', x: 'Ce guide ne s’ouvre seul qu’au premier lancement. Ce bouton le relance quand vous voulez.' },
+    ];
+
+    let tourI = 0;
+    let tourActive = false;
+    let tourSaved = null;
+    const byId = (id) => document.getElementById(id);
+    const tourVisible = (el) => {
+      if (!el) return false;
+      const r = el.getBoundingClientRect();
+      return r.width > 0 && r.height > 0;
+    };
+
+    function tourStart() {
+      if (tourActive) return;
+      tourSaved = { mode: appState.mode, tab: appState.editor.resultTab };
+      tourActive = true;
+      tourI = 0;
+      byId('tour').classList.remove('hidden');
+      tourShow(1);
+    }
+
+    function tourEnd() {
+      if (!tourActive) return;
+      tourActive = false;
+      byId('tour').classList.add('hidden');
+      try { localStorage.setItem(GUIDE_KEY, '1'); } catch (e) { /* stockage indisponible */ }
+      if (tourSaved) {
+        appState.mode = tourSaved.mode;
+        appState.editor.resultTab = tourSaved.tab;
+        renderApp();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const gb = byId('guide-btn');
+      if (gb) gb.focus({ preventScroll: true });
+    }
+
+    function tourGo(d) {
+      tourI += d;
+      if (tourI >= TOUR.length) return tourEnd();
+      if (tourI < 0) { tourI = 0; d = 1; }
+      tourShow(d);
+    }
+
+    function tourShow(d) {
+      for (let guard = 0; guard <= TOUR.length; guard++) {
+        const s = TOUR[tourI];
+        if (appState.mode !== s.mode) { appState.mode = s.mode; renderApp(); }
+        const el = document.querySelector(s.sel);
+        if (tourVisible(el)) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          byId('tour-count').textContent = `Étape ${tourI + 1} / ${TOUR.length}`;
+          byId('tour-title').textContent = s.t;
+          byId('tour-text').textContent = s.x;
+          byId('tour-dots').innerHTML = TOUR.map((_, i) => `<i class="${i === tourI ? 'on' : ''}"></i>`).join('');
+          byId('tour-prev').style.visibility = tourI ? 'visible' : 'hidden';
+          byId('tour-next').textContent = tourI === TOUR.length - 1 ? 'Terminer ✓' : 'Suivant';
+          tourPlace();
+          setTimeout(tourPlace, 380);
+          byId('tour-next').focus({ preventScroll: true });
+          return;
+        }
+        // Élément absent ou invisible : on passe dans le même sens
+        tourI += d;
+        if (tourI >= TOUR.length) return tourEnd();
+        if (tourI < 0) { tourI = 0; d = 1; }
+      }
+      tourEnd();
+    }
+
+    function tourPlace() {
+      if (!tourActive) return;
+      const el = document.querySelector(TOUR[tourI].sel);
+      if (!el) return;
+      const r = el.getBoundingClientRect(), pad = 6, vh = innerHeight, vw = innerWidth;
+      const sp = byId('tour-spot'), tip = byId('tour-tip');
+      // Le spot reste dans l'écran même pour un élément plus grand que la fenêtre
+      const top = Math.max(4, r.top - pad), left = Math.max(4, r.left - pad);
+      const bottom = Math.min(vh - 4, r.bottom + pad), right = Math.min(vw - 4, r.right + pad);
+      Object.assign(sp.style, { left: left + 'px', top: top + 'px', width: Math.max(0, right - left) + 'px', height: Math.max(0, bottom - top) + 'px' });
+      const th = tip.offsetHeight, tw = tip.offsetWidth;
+      let t = bottom + 14;
+      if (t + th > vh - 10) t = top - th - 14; // pas la place dessous : au-dessus
+      t = Math.min(Math.max(10, t), vh - th - 10); // toujours visible à l'écran
+      tip.style.top = t + 'px';
+      tip.style.left = Math.min(Math.max(12, (left + right) / 2 - tw / 2), vw - tw - 12) + 'px';
+    }
+
+    addEventListener('resize', tourPlace);
+    addEventListener('scroll', () => requestAnimationFrame(tourPlace), { passive: true });
+    document.addEventListener('keydown', (e) => {
+      if (!tourActive) return;
+      const act = document.activeElement;
+      if (e.key === 'Enter') {
+        e.preventDefault(); e.stopPropagation();
+        if (act === byId('tour-prev')) tourGo(-1);
+        else if (act === byId('tour-skip')) tourEnd();
+        else tourGo(1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault(); e.stopPropagation(); tourGo(1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault(); e.stopPropagation(); tourGo(-1);
+      } else if (e.key === 'Escape') {
+        e.preventDefault(); e.stopPropagation(); tourEnd();
+      } else if (e.key === 'Tab') {
+        // Le focus reste dans la bulle tant que le guide est ouvert
+        const f = [byId('tour-skip'), byId('tour-prev'), byId('tour-next')].filter((b) => b.style.visibility !== 'hidden');
+        const i = f.indexOf(act);
+        e.preventDefault(); e.stopPropagation();
+        f[e.shiftKey ? (i <= 0 ? f.length - 1 : i - 1) : (i + 1) % f.length].focus();
+      }
+    }, true);
+    byId('tour-skip').addEventListener('click', tourEnd);
+    byId('tour-prev').addEventListener('click', () => tourGo(-1));
+    byId('tour-next').addEventListener('click', () => tourGo(1));
+
+    /* =========================================================================
+     * 11. AUTO-TEST (console du navigateur) : QubitLabSelfTest()
+     * Compare le moteur de l'application à une simulation indépendante par matrices complètes :
+     * produits de Kronecker de matrices 2×2 et projecteurs |0⟩⟨0|, |1⟩⟨1|, avec sa propre
+     * arithmétique complexe. Aucune fonction du moteur n'est utilisée pour construire la référence.
+     * ========================================================================= */
+    function QubitLabSelfTest({ trials = 300, seed = Date.now() % 1e9, tol = 1e-9, verbose = true } = {}) {
+      // Générateur pseudo-aléatoire reproductible (mulberry32)
+      let st = seed >>> 0;
+      const rnd = () => { st = (st + 0x6D2B79F5) >>> 0; let t = st; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+      const ri = (a, b) => a + Math.floor(rnd() * (b - a + 1));
+      const pick = (arr) => arr[Math.floor(rnd() * arr.length)];
+      // Arithmétique complexe du test : paires [re, im]
+      const C = (re, im = 0) => [re, im];
+      const add = (a, b) => [a[0] + b[0], a[1] + b[1]];
+      const mul = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]];
+      const zeros = (d) => Array.from({ length: d }, () => Array.from({ length: d }, () => C(0)));
+      const matMul = (A, B) => { const d = A.length, R = zeros(d); for (let i = 0; i < d; i++) for (let k = 0; k < d; k++) { if (!A[i][k][0] && !A[i][k][1]) continue; for (let j = 0; j < d; j++) R[i][j] = add(R[i][j], mul(A[i][k], B[k][j])); } return R; };
+      const matAdd = (...Ms) => Ms.reduce((A, B) => A.map((r, i) => r.map((z, j) => add(z, B[i][j]))));
+      const scal = (s, A) => A.map((r) => r.map((z) => mul(s, z)));
+      const kron = (A, B) => { const a = A.length, b = B.length, R = zeros(a * b); for (let i = 0; i < a; i++) for (let j = 0; j < a; j++) for (let k = 0; k < b; k++) for (let l = 0; l < b; l++) R[i * b + k][j * b + l] = mul(A[i][j], B[k][l]); return R; };
+      const dag = (A) => A[0].map((_, j) => A.map((r) => [r[j][0], -r[j][1]]));
+      const I2 = [[C(1), C(0)], [C(0), C(1)]], X = [[C(0), C(1)], [C(1), C(0)]], Y = [[C(0), C(0, -1)], [C(0, 1), C(0)]], Z = [[C(1), C(0)], [C(0), C(-1)]];
+      const P0 = [[C(1), C(0)], [C(0), C(0)]], P1 = [[C(0), C(0)], [C(0), C(1)]];
+      const H = scal(C(Math.SQRT1_2), matAdd(X, Z)); // H = (X + Z)/√2
+      const R = (d) => [[C(1), C(0)], [C(0), C(Math.cos(d), Math.sin(d))]];
+      const V = matAdd(scal(C(0.5, 0.5), I2), scal(C(0.5, -0.5), X)); // V = (1+i)/2 I + (1−i)/2 X
+      const U2 = { X, Y, Z, H, S: R(Math.PI / 2), T: R(Math.PI / 4), Sdg: R(-Math.PI / 2), Tdg: R(-Math.PI / 4), V, Vdg: dag(V) };
+      // Opérateur sur n fils : produit de Kronecker, fil du haut (0) à gauche
+      const opOn = (n, map) => { let M = map[0] || I2; for (let q = 1; q < n; q++) M = kron(M, map[q] || I2); return M; };
+      const on = (pairs) => Object.fromEntries(pairs);
+      const swapOn = (n, a, b, extra = {}) => scal(C(0.5), matAdd(...[I2, X, Y, Z].map((Pm) => opOn(n, { ...extra, ...on([[a, Pm], [b, Pm]]) }))));
+      function refGate(g, n) {
+        const e = (d) => C(Math.cos(d), Math.sin(d));
+        switch (g.type) {
+          case 'P': return opOn(n, on([[g.target, R(g.angle)]]));
+          case 'CNOT': return matAdd(opOn(n, on([[g.control, P0]])), opOn(n, on([[g.control, P1], [g.target, X]])));
+          case 'CU': { const act = g.ctrl0 ? P0 : P1, idle = g.ctrl0 ? P1 : P0; return matAdd(opOn(n, on([[g.control, idle]])), opOn(n, on([[g.control, act], [g.target, U2[g.u]]]))); }
+          case 'CZ': case 'CPHASE': {
+            const d = g.type === 'CZ' ? Math.PI : g.angle;
+            return matAdd(opOn(n, on([[g.q1, P0]])), opOn(n, on([[g.q1, P1], [g.q2, P0]])), scal(e(d), opOn(n, on([[g.q1, P1], [g.q2, P1]]))));
+          }
+          case 'SWAP': return swapOn(n, g.q1, g.q2);
+          case 'TOFFOLI': return matAdd(opOn(n, on([[g.c1, P0]])), opOn(n, on([[g.c1, P1], [g.c2, P0]])), opOn(n, on([[g.c1, P1], [g.c2, P1], [g.target, X]])));
+          case 'FREDKIN': return matAdd(opOn(n, on([[g.control, P0]])), swapOn(n, g.t1, g.t2, on([[g.control, P1]])));
+          case 'UF': {
+            if (g.f === '0') return opOn(n, {});
+            if (g.f === '1') return opOn(n, on([[g.y, X]]));
+            if (g.f === 'id') return matAdd(opOn(n, on([[g.x, P0]])), opOn(n, on([[g.x, P1], [g.y, X]])));
+            return matAdd(opOn(n, on([[g.x, P0], [g.y, X]])), opOn(n, on([[g.x, P1]])));
+          }
+          default: return opOn(n, on([[g.target, U2[g.type]]]));
+        }
+      }
+      // Circuit aléatoire comportant toutes les portes, nouvelles comprises
+      function randomCircuit() {
+        const n = ri(1, 3), len = ri(1, 8), gates = [];
+        const other = (q) => { let r; do { r = ri(0, n - 1); } while (r === q); return r; };
+        const angles = [Math.PI, Math.PI / 2, Math.PI / 4, -Math.PI / 4, Math.PI / 8, 2 * Math.PI / 3, rnd() * 2 * Math.PI];
+        for (let k = 0; k < len; k++) {
+          const kinds = ['H', 'X', 'Y', 'Z', 'S', 'T', 'V', 'Vdg', 'P', ...(n >= 2 ? ['CNOT', 'CU', 'CU', 'CU', 'CZ', 'CPHASE', 'SWAP', 'UF'] : []), ...(n === 3 ? ['TOFFOLI', 'FREDKIN'] : [])];
+          const t = pick(kinds), a = ri(0, n - 1);
+          if (t === 'P') gates.push({ type: 'P', target: a, angle: pick(angles) });
+          else if (t === 'CNOT') gates.push({ type: 'CNOT', control: a, target: other(a) });
+          else if (t === 'CU') gates.push({ type: 'CU', u: pick(CU_TARGETS), ctrl0: rnd() < 0.3, control: a, target: other(a) });
+          else if (t === 'CZ' || t === 'SWAP') { const b = other(a); gates.push({ type: t, q1: Math.min(a, b), q2: Math.max(a, b) }); }
+          else if (t === 'CPHASE') { const b = other(a); gates.push({ type: 'CPHASE', q1: Math.min(a, b), q2: Math.max(a, b), angle: pick(angles) }); }
+          else if (t === 'UF') gates.push({ type: 'UF', f: pick(['0', '1', 'id', 'not']), x: a, y: other(a) });
+          else if (t === 'TOFFOLI') { const tg = ri(0, 2), cs = [0, 1, 2].filter((q) => q !== tg); gates.push({ type: 'TOFFOLI', c1: cs[0], c2: cs[1], target: tg }); }
+          else if (t === 'FREDKIN') { const cc = ri(0, 2), ts = [0, 1, 2].filter((q) => q !== cc); gates.push({ type: 'FREDKIN', control: cc, t1: ts[0], t2: ts[1] }); }
+          else gates.push({ type: t, target: a });
+        }
+        return { n, gates };
+      }
+      const diff = (A, B) => { let m = 0; A.forEach((r, i) => r.forEach((z, j) => { m = Math.max(m, Math.hypot(z[0] - B[i][j].re, z[1] - B[i][j].im)); })); return m; };
+      let maxErr = 0;
+      const failures = [], counts = {};
+      for (let t = 0; t < trials; t++) {
+        const { n, gates } = randomCircuit();
+        gates.forEach((g) => { counts[g.type] = (counts[g.type] || 0) + 1; });
+        const d = 1 << n;
+        // 1) Matrice complète de référence (ordre inverse du circuit) contre computeCircuitUnitary
+        let Mref = opOn(n, {});
+        for (const g of gates) Mref = matMul(refGate(g, n), Mref);
+        const e1 = diff(Mref, computeCircuitUnitary(gates, n));
+        // 2) Vecteur d'état aléatoire normalisé : simulateCircuit contre Mref × ψ
+        const psi = Array.from({ length: d }, () => C(rnd() - 0.5, rnd() - 0.5));
+        const norm = Math.sqrt(psi.reduce((s, z) => s + z[0] * z[0] + z[1] * z[1], 0));
+        const psiN = psi.map((z) => [z[0] / norm, z[1] / norm]);
+        const outApp = simulateCircuit(psiN.map((z) => ({ re: z[0], im: z[1] })), gates, n).finalState;
+        let e2 = 0;
+        for (let i = 0; i < d; i++) {
+          let acc = C(0);
+          for (let j = 0; j < d; j++) acc = add(acc, mul(Mref[i][j], psiN[j]));
+          e2 = Math.max(e2, Math.hypot(acc[0] - outApp[i].re, acc[1] - outApp[i].im));
+        }
+        // 3) Détail ket par ket (gateTerms, utilisé par la correction) contre la matrice de chaque porte
+        let e3 = 0;
+        for (const g of gates) {
+          const Gref = refGate(g, n);
+          for (let x = 0; x < d; x++) {
+            const col = Array.from({ length: d }, () => C(0));
+            for (const { y, f } of gateTerms(g, x, n)) col[y] = add(col[y], [f.re, f.im]);
+            for (let y = 0; y < d; y++) e3 = Math.max(e3, Math.hypot(col[y][0] - Gref[y][x][0], col[y][1] - Gref[y][x][1]));
+          }
+        }
+        const err = Math.max(e1, e2, e3);
+        maxErr = Math.max(maxErr, err);
+        if (err > tol) failures.push({ n, gates: JSON.stringify(gates), matrice: e1, vecteur: e2, detail: e3 });
+      }
+      const ok = failures.length === 0;
+      if (verbose) {
+        console.log(`%cQubitLab — auto-test : ${ok ? 'RÉUSSI' : 'ÉCHEC'} (${trials} circuits aléatoires, graine ${seed}, écart max ${maxErr.toExponential(2)})`, `font-weight:bold;color:${ok ? '#059669' : '#e11d48'}`);
+        console.table(Object.entries(counts).map(([type, nb]) => ({ porte: type, occurrences: nb })));
+        if (!ok) console.table(failures.slice(0, 20));
+      }
+      return { ok, trials, seed, maxErr, failures };
+    }
+    window.QubitLabSelfTest = QubitLabSelfTest;
+
     // Démarrage au chargement de la page
     window.addEventListener('DOMContentLoaded', () => {
       renderApp(); // affichage immédiat (texte de secours tant que MathJax n'est pas prêt)
+      let guideSeen = '1';
+      try { guideSeen = localStorage.getItem(GUIDE_KEY); } catch (e) { /* stockage indisponible : pas d'ouverture automatique */ }
+      if (!guideSeen) setTimeout(tourStart, 700);
       const upgrade = () => MathJax.startup.promise.then(() => renderApp(), () => {});
       const warn = () => showToast('MathJax n’a pas pu être chargé : les formules s’affichent en texte simplifié (connexion Internet nécessaire pour le rendu complet).', 'error');
       if (window.MathJax && MathJax.startup && MathJax.startup.promise) {
