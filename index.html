@@ -42,6 +42,7 @@
     code.font-mono { overflow-wrap: anywhere; white-space: normal; }
     /* Éléments interactifs du SVG accessibles au clavier */
     svg g[role="button"]:focus { outline: none; }
+    .italic { font-style: italic; } /* absente de la feuille Tailwind compilée */
     /* Circuits miniatures (QCM, comparaison, cours) */
     .qcm-opt .qcm-label > div { width: 100%; padding: .25rem !important; box-shadow: none !important; }
     .qcm-opt svg, .course-mini svg, #compare-panel svg { max-width: 100%; height: auto; }
@@ -620,7 +621,8 @@
               else if (A === 0) num = bt(B);
               else if (A > 0) num = `${A}${B < 0 ? '-' : '+'}${bt(B)}`;
               else num = `${bt(B)}-${-A}`;
-              return Dn === 1 ? num : `\\frac{${num}}{${Dn}}`;
+              if (Dn !== 1) return `\\frac{${num}}{${Dn}}`;
+              return A !== 0 && B !== 0 ? `\\left(${num}\\right)` : num;
             }
           }
         }
@@ -782,7 +784,9 @@
           const mat = M(...[Um[0][0], Um[0][1], Um[1][0], Um[1][1]].map((z) => latexNum(z, u)));
           const exp = g.ctrl0 ? '1-c' : 'c';
           const extra = g.u === 'H' ? ',\\quad(\\text{si le contrôle est actif, la cible passe en superposition})' : '';
-          return `\\mathrm{C}${g.ctrl0 ? '_{\\circ}' : ''}\\text{-}${U_TEX[g.u]}\\,\\ket{c}\\ket{t}=\\ket{c}\\otimes ${U_TEX[g.u]}^{\\,${exp}}\\ket{t}\\quad(${U_TEX[g.u]}^{0}=I),\\qquad ${U_TEX[g.u]}=${mat}${extra}`;
+          // {U}^{…} : accolades obligatoires, sinon S^{\dagger}^{c} est un double exposant (erreur MathJax)
+          const Ub = U_TEX[g.u].includes('^') ? `(${U_TEX[g.u]})` : `{${U_TEX[g.u]}}`;
+          return `\\mathrm{C}${g.ctrl0 ? '_{\\circ}' : ''}\\text{-}${U_TEX[g.u]}\\,\\ket{c}\\ket{t}=\\ket{c}\\otimes ${Ub}^{\\,${exp}}\\ket{t}\\quad(${Ub}^{0}=I),\\qquad ${U_TEX[g.u]}=${mat}${extra}`;
         }
         case 'UF': return `U_f\\ket{x,y}=\\ket{x,\\;y\\oplus f(x)},\\qquad f(x)=${ORACLE_F[g.f].tex}`;
         case 'CNOT': return `\\mathrm{CNOT}\\ket{c\\,t}=\\ket{c,\\;t\\oplus c}\\quad(\\text{le contrôle }c\\text{ n'est jamais modifié})`;
@@ -1200,6 +1204,7 @@
       { id: 'swap-3cnot', group: 'Portes à plusieurs qubits (§19)', label: 'SWAP par 3 CNOT', nQubits: 2, inputs: ['1', '0'], gates: [G.CNOT(0, 1), G.CNOT(1, 0), G.CNOT(0, 1)], compare: [G.SWAP(0, 1)] },
       { id: 'cz-hcnoth', group: 'Portes à plusieurs qubits (§19)', label: 'CZ = (I⊗H)·CNOT₁→₂·(I⊗H)', nQubits: 2, inputs: ['1', '1'], gates: [G.H(1), G.CNOT(0, 1), G.H(1)], compare: [G.CZ(0, 1)] },
       { id: 'cnot-hczh', group: 'Portes à plusieurs qubits (§19)', label: 'CNOT₁→₂ = (I⊗H)·CZ·(I⊗H)', nQubits: 2, inputs: ['1', '0'], gates: [G.H(1), G.CZ(0, 1), G.H(1)], compare: [G.CNOT(0, 1)] },
+      { id: 'cnot21', group: 'Portes à plusieurs qubits (§19)', label: 'CNOT₂→₁ seul (matrice par colonnes)', nQubits: 2, inputs: ['0', '1'], gates: [G.CNOT(1, 0)] },
       { id: 'cnot-inv', group: 'Portes à plusieurs qubits (§19)', label: 'Inversion de CNOT (4 Hadamard) = CNOT₂→₁', nQubits: 2, inputs: ['0', '1'], gates: [G.H(0), G.H(1), G.CNOT(0, 1), G.H(0), G.H(1)], compare: [G.CNOT(1, 0)] },
       { id: 'ctrl0', group: 'Portes à plusieurs qubits (§19)', label: 'Contrôle sur |0⟩ = (X⊗I)·CNOT₁→₂·(X⊗I)', nQubits: 2, inputs: ['0', '0'], gates: [G.X(0), G.CNOT(0, 1), G.X(0)], compare: [G.CU('X', 0, 1, true)] },
       { id: 'prop-x', group: 'Portes à plusieurs qubits (§19)', label: 'Propagation de X : CNOT·(X⊗I)·CNOT = X⊗X', nQubits: 2, inputs: ['0', '0'], gates: [G.CNOT(0, 1), G.X(0), G.CNOT(0, 1)], compare: [G.X(0), G.X(1)] },
@@ -1271,16 +1276,29 @@
       return null;
     }
 
-    /** Tire une suite de portes sans paire consécutive qui s'annule. */
+    /**
+     * La porte s'annule-t-elle avec la dernière porte qui touche l'un de ses fils ?
+     * Les portes intermédiaires sur d'autres fils commutent avec elle : H₁, X₂, H₁ est donc refusé comme H₁, H₁.
+     */
+    function cancelsWithPrevious(gates, cand) {
+      if (!cand) return false;
+      const ws = gateWires(cand);
+      for (let j = gates.length - 1; j >= 0; j--) {
+        if (gateWires(gates[j]).some((q) => ws.includes(q))) return isSelfInversePair(gates[j], cand);
+      }
+      return false;
+    }
+
+    /** Tire une suite de portes sans paire (même non consécutive) qui s'annule. */
     function randomGateSequence(pool, n, count, prefix) {
       const gates = [];
       for (let guard = 0; gates.length < count && guard < count * 80; guard++) {
         let candidate = null;
         for (let tries = 0; tries < 40; tries++) {
           candidate = makeRandomGate(randItem(pool), n, `${prefix}-${gates.length}-${Math.random().toString(36).slice(2, 7)}`);
-          if (!isSelfInversePair(gates[gates.length - 1], candidate)) break;
+          if (!cancelsWithPrevious(gates, candidate)) break;
         }
-        if (candidate && !isSelfInversePair(gates[gates.length - 1], candidate)) gates.push(candidate);
+        if (candidate && !cancelsWithPrevious(gates, candidate)) gates.push(candidate);
       }
       return gates;
     }
@@ -2159,7 +2177,7 @@
         ed.nQubits >= 2
           ? `
           <div id="palette-2q" class="flex flex-wrap items-center gap-2">
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 w-20">2 Qubits</span>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 min-w-[5rem] shrink-0">2 Qubits</span>
             ${[
               { id: 'CNOT', label: 'CNOT (CX)' },
               { id: 'CZ', label: 'CZ (C-Phase π)' },
@@ -2190,7 +2208,7 @@
         ed.nQubits >= 2
           ? `
           <div id="palette-ctrl" class="flex flex-wrap items-center gap-2">
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 w-20">Contrôlées</span>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 min-w-[5rem] shrink-0">Contrôlées</span>
             ${Object.entries(CU_PALETTE)
               .map(([id, d]) => ({ id, label: d.label, title: d.ctrl0 ? 'CNOT à contrôle sur |0⟩ (rond vide)' : `C-${U_TXT[d.u]} : applique ${U_TXT[d.u]} à la cible si le contrôle vaut |1⟩` }))
               .map((g) => `
@@ -2213,7 +2231,7 @@
       // Oracle et mesure
       const otherGateBtns = `
           <div id="palette-other" class="flex flex-wrap items-center gap-2">
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 w-20">Autres</span>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 min-w-[5rem] shrink-0">Autres</span>
             ${[
               ...(ed.nQubits >= 2 ? [{ id: 'UF', label: 'U_f (oracle)', title: 'Oracle : |x, y⟩ ↦ |x, y ⊕ f(x)⟩' }] : []),
               { id: 'MEAS', label: 'M (mesure)', title: 'Mesure finale dans la base {|0⟩, |1⟩}' },
@@ -2239,7 +2257,7 @@
         ed.nQubits === 3
           ? `
           <div id="palette-3q" class="flex flex-wrap items-center gap-2">
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 w-20">3 Qubits</span>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 min-w-[5rem] shrink-0">3 Qubits</span>
             ${[
               { id: 'TOFFOLI', label: 'Toffoli (CCNOT)' },
               { id: 'FREDKIN', label: 'Fredkin (CSWAP)' },
@@ -2578,7 +2596,7 @@
 
             <div class="space-y-3">
               <div id="palette-1q" class="flex flex-wrap items-center gap-2">
-                <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 w-20">1 Qubit</span>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 min-w-[5rem] shrink-0">1 Qubit</span>
                 ${singleGateBtns}
               </div>
               ${twoGateBtns}
@@ -3110,7 +3128,8 @@
             <li><strong>(c) Raisonnement par cas sur les contrôles.</strong> Si les contrôles restent des états de base, fixer ${T('(a,b)')} et écrire le produit des opérateurs réellement subis par la cible ; suivre la valeur du contrôle si un CNOT la modifie (${T('b\\to a\\oplus b')}).</li>
           </ol>
           ${exBox('Matrice par colonnes : CNOT₂→₁', `
-            ${D('\\ket{00}\\mapsto\\ket{00},\\ \\ket{01}\\mapsto\\ket{11},\\ \\ket{10}\\mapsto\\ket{10},\\ \\ket{11}\\mapsto\\ket{01}\\ \\Rightarrow\\ \\text{colonnes } e_0,\\,e_3,\\,e_2,\\,e_1')}`, 'cnot-inv')}
+            ${D('\\ket{00}\\mapsto\\ket{00},\\ \\ket{01}\\mapsto\\ket{11},\\ \\ket{10}\\mapsto\\ket{10},\\ \\ket{11}\\mapsto\\ket{01}\\ \\Rightarrow\\ \\text{colonnes } e_0,\\,e_3,\\,e_2,\\,e_1')}
+            <p>Le même opérateur s’obtient avec quatre Hadamard autour d’un ${T('\\mathrm{CNOT}_{1\\to2}')} : ${ex('cnot-inv', 'Charger la version à 4 H')}</p>`, 'cnot21')}
           ${exBox('Outil (b) : contrôle sur |0⟩ par blocs', `
             ${D('\\begin{pmatrix}0&I\\\\I&0\\end{pmatrix}\\begin{pmatrix}I&0\\\\0&X\\end{pmatrix}\\begin{pmatrix}0&I\\\\I&0\\end{pmatrix}=\\begin{pmatrix}X&0\\\\0&I\\end{pmatrix}=\\ket{0}\\bra{0}\\otimes X+\\ket{1}\\bra{1}\\otimes I')}
             <p>La cible est inversée ssi le contrôle vaut ${T('\\ket{0}')}.</p>`, 'ctrl0')}
@@ -3510,7 +3529,9 @@
       }
       if (goEditor) appState.mode = 'editor';
       renderApp();
-      showToast(ex.compare ? `« ${ex.label} » chargé. Le circuit de référence est placé en B dans l’outil de comparaison.` : `« ${ex.label} » chargé dans l’éditeur.`, 'info');
+      showToast(ex.compare
+        ? `« ${ex.label} » chargé. Outil de comparaison : A et B ont été remplacés (A = cet exemple, B = circuit de référence).`
+        : `« ${ex.label} » chargé dans l’éditeur.`, 'info');
     }
 
     /** Matrices égales (exactement) ? */
@@ -3974,14 +3995,14 @@
     const GUIDE_KEY = 'qubitlab_guide_vu';
     const TOUR = [
       { mode: 'editor', sel: '#main-nav', t: '🧭 Trois onglets', x: 'L’Éditeur pour construire et calculer un circuit, l’Entraînement pour s’exercer, le Rappel de cours pour réviser la fiche (§17 à §21).' },
-      { mode: 'editor', sel: '#qubit-count', t: '🔢 Nombre de qubits', x: 'Choisissez 1, 2 ou 3 fils. En réduisant, seules les portes qui touchent un fil supprimé disparaissent, et « Annuler » les rend.' },
+      { mode: 'editor', sel: '#qubit-count', t: '🔢 Nombre de qubits', x: 'Choisissez 1, 2 ou 3 fils. Les portes à deux qubits et contrôlées apparaissent à partir de 2 fils, Toffoli et Fredkin avec 3. En réduisant, seules les portes qui touchent un fil supprimé disparaissent, et « Annuler » les rend.' },
       { mode: 'editor', sel: '#famous-example-select', t: '📚 Exemples célèbres', x: 'Les exemples de la fiche, rangés par section : états de Bell, GHZ, SWAP par 3 CNOT, propagation d’erreurs, Toffoli avec V, Deutsch… Ceux marqués ⟷ remplissent aussi l’outil de comparaison.' },
       { mode: 'editor', sel: '#circuit-svg [data-action="toggle-input"]', t: '🎛️ États d’entrée', x: 'Cliquez sur l’état écrit au début d’un fil (ou Entrée au clavier) pour passer de |0⟩ à |1⟩, |+⟩ puis |−⟩.' },
       { mode: 'editor', sel: '#circuit-svg', t: '🔌 Le schéma', x: 'Fil du haut = qubit 1 = chiffre de gauche. Cliquez sur une porte pour la sélectionner, puis sur le × rouge pour la supprimer (au clavier : Tab jusqu’à la porte, puis Suppr). « Modifier ses paramètres » la change sans la déplacer.' },
       { mode: 'editor', sel: '#palette-1q', t: '1️⃣ Portes à un qubit', x: 'H, X, Y, Z, S, T, R(δ) (= Phase(δ)), V et V† (V² = X). Choisissez la porte, puis le fil.' },
-      { mode: 'editor', sel: '#palette-2q', t: '2️⃣ Portes à deux qubits', x: 'CNOT, CZ, C-Phase(δ) et SWAP. Pour un CNOT : contrôle ● puis cible ⊕.' },
-      { mode: 'editor', sel: '#palette-ctrl', t: '🎯 Portes contrôlées', x: 'CH, CY, CS, CT, CS†, CT†, CV, CV† et CNOT à contrôle sur |0⟩ (◦). Le bouton « Contrôle sur |0⟩ » remplace le point noir par un rond vide.' },
-      { mode: 'editor', sel: '#palette-3q', t: '3️⃣ Portes à trois qubits', x: 'Toffoli (CCNOT) et Fredkin (CSWAP), disponibles avec 3 qubits.' },
+      { mode: 'editor', need: () => appState.editor.nQubits >= 2, sel: '#palette-2q', t: '2️⃣ Portes à deux qubits', x: 'CNOT, CZ, C-Phase(δ) et SWAP. Pour un CNOT : contrôle ● puis cible ⊕.' },
+      { mode: 'editor', need: () => appState.editor.nQubits >= 2, sel: '#palette-ctrl', t: '🎯 Portes contrôlées', x: 'CH, CY, CS, CT, CS†, CT†, CV, CV† et CNOT à contrôle sur |0⟩ (◦). Le bouton « Contrôle sur |0⟩ » remplace le point noir par un rond vide.' },
+      { mode: 'editor', need: () => appState.editor.nQubits === 3, sel: '#palette-3q', t: '3️⃣ Portes à trois qubits', x: 'Toffoli (CCNOT) et Fredkin (CSWAP), disponibles avec 3 qubits.' },
       { mode: 'editor', sel: '#palette-other', t: '🧪 Oracle et mesure', x: 'U_f : |x, y⟩ ↦ |x, y ⊕ f(x)⟩ avec f au choix (0, 1, x, x̄). M : mesure en fin de fil, résultat classique en double trait.' },
       { mode: 'editor', sel: '#palette-config', t: '⚙️ Réglages de la porte', x: 'Choix des fils (contrôle, cible) et, pour R(δ) et C-Phase(δ), de l’angle : boutons prédéfinis ou fraction de π (ex. 1/8).' },
       { mode: 'editor', sel: '[data-action="add-gate"]', t: '➕ Ajouter au circuit', x: 'La porte s’ajoute dans une nouvelle colonne, à droite. En mode modification, ce bouton applique les changements.' },
@@ -4002,6 +4023,7 @@
     let tourI = 0;
     let tourActive = false;
     let tourSaved = null;
+    let tourSteps = TOUR; // étapes retenues pour cette visite (selon le nombre de qubits courant)
     const byId = (id) => document.getElementById(id);
     const tourVisible = (el) => {
       if (!el) return false;
@@ -4012,6 +4034,8 @@
     function tourStart() {
       if (tourActive) return;
       tourSaved = { mode: appState.mode, tab: appState.editor.resultTab };
+      // Les étapes indisponibles (ex. portes à 3 qubits avec 2 fils) sont retirées d'avance : le compteur reste continu
+      tourSteps = TOUR.filter((s) => !s.need || s.need());
       tourActive = true;
       tourI = 0;
       byId('tour').classList.remove('hidden');
@@ -4035,32 +4059,32 @@
 
     function tourGo(d) {
       tourI += d;
-      if (tourI >= TOUR.length) return tourEnd();
+      if (tourI >= tourSteps.length) return tourEnd();
       if (tourI < 0) { tourI = 0; d = 1; }
       tourShow(d);
     }
 
     function tourShow(d) {
-      for (let guard = 0; guard <= TOUR.length; guard++) {
-        const s = TOUR[tourI];
+      for (let guard = 0; guard <= tourSteps.length; guard++) {
+        const s = tourSteps[tourI];
         if (appState.mode !== s.mode) { appState.mode = s.mode; renderApp(); }
         const el = document.querySelector(s.sel);
         if (tourVisible(el)) {
           el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          byId('tour-count').textContent = `Étape ${tourI + 1} / ${TOUR.length}`;
+          byId('tour-count').textContent = `Étape ${tourI + 1} / ${tourSteps.length}`;
           byId('tour-title').textContent = s.t;
           byId('tour-text').textContent = s.x;
-          byId('tour-dots').innerHTML = TOUR.map((_, i) => `<i class="${i === tourI ? 'on' : ''}"></i>`).join('');
+          byId('tour-dots').innerHTML = tourSteps.map((_, i) => `<i class="${i === tourI ? 'on' : ''}"></i>`).join('');
           byId('tour-prev').style.visibility = tourI ? 'visible' : 'hidden';
-          byId('tour-next').textContent = tourI === TOUR.length - 1 ? 'Terminer ✓' : 'Suivant';
+          byId('tour-next').textContent = tourI === tourSteps.length - 1 ? 'Terminer ✓' : 'Suivant';
           tourPlace();
           setTimeout(tourPlace, 380);
           byId('tour-next').focus({ preventScroll: true });
           return;
         }
-        // Élément absent ou invisible : on passe dans le même sens
+        // Filet de sécurité : élément absent ou invisible malgré tout, on passe dans le même sens
         tourI += d;
-        if (tourI >= TOUR.length) return tourEnd();
+        if (tourI >= tourSteps.length) return tourEnd();
         if (tourI < 0) { tourI = 0; d = 1; }
       }
       tourEnd();
@@ -4068,7 +4092,7 @@
 
     function tourPlace() {
       if (!tourActive) return;
-      const el = document.querySelector(TOUR[tourI].sel);
+      const el = document.querySelector(tourSteps[tourI].sel);
       if (!el) return;
       const r = el.getBoundingClientRect(), pad = 6, vh = innerHeight, vw = innerWidth;
       const sp = byId('tour-spot'), tip = byId('tour-tip');
